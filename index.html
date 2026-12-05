@@ -75,6 +75,7 @@
     border: 1.5px solid var(--line); background: var(--card);
     border-radius: 999px; padding: 8px 14px; font-size: 0.88rem;
   }
+  .seg.quad { display: grid; grid-template-columns: 1fr 1fr; }
   .chip.on { border-color: var(--red); background: var(--red-soft); color: var(--red); font-weight: bold; }
   .btn {
     border: none; border-radius: 12px; padding: 13px 18px;
@@ -249,7 +250,7 @@
     <div class="seal hz">漢</div>
     <div>
       <h1>초등한자 3단계</h1>
-      <p>3-1 · 3-2 한자 120자 · 훈음 · 한자어 · 획순</p>
+      <p>3-1 · 3-2 한자 120자 (30자씩 4묶음) · 훈음 · 한자어 · 획순</p>
     </div>
   </div>
   <nav class="tabs">
@@ -262,9 +263,11 @@
 <main>
   <!-- STUDY -->
   <section id="tab-study">
-    <div class="seg" id="studyStage">
-      <button class="chip on" data-stage="1">3단계 ①</button>
-      <button class="chip" data-stage="2">3단계 ②</button>
+    <div class="seg quad" id="studyStage">
+      <button class="chip on" data-grp="11">3단계① · 1~30번</button>
+      <button class="chip" data-grp="12">3단계① · 31~60번</button>
+      <button class="chip" data-grp="21">3단계② · 1~30번</button>
+      <button class="chip" data-grp="22">3단계② · 31~60번</button>
     </div>
     <p class="sub" style="text-align:left;margin:10px 0 0">한자를 누르면 훈음을 듣고, 획순을 보고, 직접 따라 써 볼 수 있어요.</p>
     <div class="grid" id="studyGrid"></div>
@@ -273,10 +276,12 @@
   <!-- QUIZ -->
   <section id="tab-quiz" class="hidden">
     <div id="quizSetup" class="card">
-      <div class="label">단계</div>
-      <div class="seg" id="qStage">
-        <button class="chip on" data-stage="1">3단계 ①</button>
-        <button class="chip on" data-stage="2">3단계 ②</button>
+      <div class="label">단계 (30자씩)</div>
+      <div class="seg quad" id="qStage">
+        <button class="chip on" data-grp="11">3단계① · 1~30번</button>
+        <button class="chip on" data-grp="12">3단계① · 31~60번</button>
+        <button class="chip on" data-grp="21">3단계② · 1~30번</button>
+        <button class="chip on" data-grp="22">3단계② · 31~60번</button>
       </div>
 
       <div class="label">문제 유형</div>
@@ -356,6 +361,10 @@ const S2 = [
 const CHARS = [];
 S1.forEach((a, i) => CHARS.push({ c: a[0], h: a[1], e: a[2], x: a[3] || '', stage: 1, no: i + 1 }));
 S2.forEach((a, i) => CHARS.push({ c: a[0], h: a[1], e: a[2], x: a[3] || '', stage: 2, no: i + 1 }));
+// 묶음: 11 = 3단계① 1~30, 12 = ① 31~60, 21 = ② 1~30, 22 = ② 31~60
+CHARS.forEach(o => { o.grp = o.stage * 10 + (o.no <= 30 ? 1 : 2); });
+const ALL_GROUPS = [11, 12, 21, 22];
+const grpName = g => `3단계 ${Math.floor(g / 10) === 1 ? '①' : '②'} ${g % 10 === 1 ? '1~30번' : '31~60번'}`;
 const CMAP = Object.fromEntries(CHARS.map(o => [o.c, o]));
 const hun = o => `${o.h} ${o.e}${o.x ? ', ' + o.x : ''}`;
 const hunHtml = o => `${o.h} <b>${o.e}</b>${o.x ? ', ' + o.x.replace(/(\S+)$/, '<b>$1</b>') : ''}`;
@@ -445,9 +454,27 @@ const WORD_RAW = [
   ['正品','정품','진짜 물건','{}을 사야 고장이 적다.'],
   ['場面','장면','어떤 장소에서 벌어지는 모습','영화의 마지막 {}이 감동적이었다.'],
   ['習字','습자','글씨 쓰기를 익힘','{} 시간에 붓으로 한자를 썼다.'],
+  // ① 31~60번 한자로만 된 한자어
+  ['王國','왕국','임금이 다스리는 나라','옛날 어느 {}에 착한 공주가 살았다.'],
+  ['紙筆','지필','종이와 붓','오늘은 {} 시험을 보는 날이다.'],
+  ['正音','정음','바른 소리','훈민{}은 세종대왕이 만든 글자이다.'],
+  ['市立','시립','시에서 세움','주말에 {} 도서관에 가서 책을 빌렸다.'],
+  ['先王','선왕','앞서 다스렸던 임금','새 임금은 {}의 뜻을 이어 나라를 다스렸다.'],
+  ['冷血','냉혈','몸의 피가 차가움','뱀은 {} 동물이다.'],
+  // ② 1~30번 한자로만 된 한자어
+  ['道場','도장','무예를 배우고 닦는 곳','태권도 {}에서 발차기를 배웠다.'],
+  ['形相','형상','사물의 생긴 모양','하늘의 구름이 토끼 {}을 하고 있다.'],
+  ['凡事','범사','모든 일','{}에 감사하는 마음을 갖자.'],
+  ['萬福','만복','온갖 복','새해에는 {}이 깃들기를 바랍니다.'],
+  ['路面','노면','길의 겉면','비가 와서 {}이 미끄럽다.'],
+  // ② 31~60번 한자로만 된 한자어
+  ['投打','투타','공 던지기와 공 치기','야구에서는 {}가 모두 좋아야 이긴다.'],
+  ['技師','기사','전문 기술을 가진 사람','자동차 정비 {}가 고장 난 차를 고쳐 주었다.'],
+  ['史料','사료','역사를 연구하는 데 쓰는 자료','박물관에서 조선 시대의 {}를 보았다.'],
+  ['敗退','패퇴','싸움에 져서 물러남','적군은 크게 져서 {}하였다.'],
 ];
 const WORDS = WORD_RAW
-  .map(([w, r, m, s]) => ({ w, r, m, s, chars: [...w], stages: [...new Set([...w].map(c => CMAP[c] && CMAP[c].stage))] }))
+  .map(([w, r, m, s]) => ({ w, r, m, s, chars: [...w], groups: [...new Set([...w].map(c => CMAP[c] && CMAP[c].grp))] }))
   .filter(o => o.chars.every(c => CMAP[c]));
 const WMAP = Object.fromEntries(WORDS.map(o => [o.w, o]));
 const wordsWith = c => WORDS.filter(o => o.chars.includes(c));
@@ -625,11 +652,11 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 // ═══════════════════════════════════════════════════════════
 // 공부하기
 // ═══════════════════════════════════════════════════════════
-let studyStage = 1;
+let studyGroup = 11;
 function renderStudy() {
   const m = loadM();
   const grid = $('#studyGrid');
-  grid.innerHTML = CHARS.filter(o => o.stage === studyStage).map(o => {
+  grid.innerHTML = CHARS.filter(o => o.grp === studyGroup).map(o => {
     const st = m['c:' + o.c];
     const bad = st && st.w > 0 && st.w >= st.c;
     return `<button class="tile${bad ? ' bad' : ''}" data-c="${o.c}">
@@ -641,7 +668,7 @@ function renderStudy() {
   grid.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => openSheet(t.dataset.c)));
 }
 document.querySelectorAll('#studyStage .chip').forEach(b => b.addEventListener('click', () => {
-  studyStage = +b.dataset.stage;
+  studyGroup = +b.dataset.grp;
   document.querySelectorAll('#studyStage .chip').forEach(x => x.classList.toggle('on', x === b));
   renderStudy();
 }));
@@ -728,7 +755,7 @@ const TYPES = [
   { id: 'draw', kind: 'c', name: '획순 쓰기',     desc: '직접 손으로 써 보기' },
 ];
 const TMAP = Object.fromEntries(TYPES.map(t => [t.id, t]));
-const setup = { stages: new Set([1, 2]), types: new Set(TYPES.map(t => t.id)), n: 20 };
+const setup = { groups: new Set(ALL_GROUPS), types: new Set(TYPES.map(t => t.id)), n: 20 };
 
 function renderSetup() {
   $('#qTypes').innerHTML = TYPES.map(t => `
@@ -741,9 +768,9 @@ function renderSetup() {
   updateNote();
 }
 function poolFor(opts) {
-  const stages = [...opts.stages];
-  let chars = CHARS.filter(o => stages.includes(o.stage));
-  let words = WORDS.filter(w => w.stages.every(s => stages.includes(s)));
+  const groups = [...opts.groups];
+  let chars = CHARS.filter(o => groups.includes(o.grp));
+  let words = WORDS.filter(w => w.groups.every(g => groups.includes(g)));
   if (opts.reviewOnly) {
     const keys = new Set(wrongEntries().map(e => e[0]));
     chars = CHARS.filter(o => keys.has('c:' + o.c));
@@ -763,9 +790,9 @@ function updateNote() {
   $('#qStart').disabled = max === 0;
 }
 document.querySelectorAll('#qStage .chip').forEach(b => b.addEventListener('click', () => {
-  const s = +b.dataset.stage;
-  if (setup.stages.has(s)) setup.stages.delete(s); else setup.stages.add(s);
-  b.classList.toggle('on', setup.stages.has(s));
+  const g = +b.dataset.grp;
+  if (setup.groups.has(g)) setup.groups.delete(g); else setup.groups.add(g);
+  b.classList.toggle('on', setup.groups.has(g));
   updateNote();
 }));
 document.querySelectorAll('#qCount .chip').forEach(b => b.addEventListener('click', () => {
@@ -805,8 +832,8 @@ function quitQuiz() {
 $('#qQuit').addEventListener('click', quitQuiz);
 
 function distractChars(o, n) {
-  const same = shuffle(CHARS.filter(x => x.c !== o.c && x.stage === o.stage));
-  const others = shuffle(CHARS.filter(x => x.c !== o.c && x.stage !== o.stage));
+  const same = shuffle(CHARS.filter(x => x.c !== o.c && x.grp === o.grp));
+  const others = shuffle(CHARS.filter(x => x.c !== o.c && x.grp !== o.grp));
   return [...same, ...others].slice(0, n);
 }
 function distractWords(w, n, field) {
@@ -1087,7 +1114,7 @@ function renderWrong() {
     <div class="wrong-list">${list.map(([k, v]) => {
       if (k.startsWith('c:')) {
         const o = CMAP[k.slice(2)];
-        return `<button class="wrong-item" data-c="${o.c}"><span class="c hz">${o.c}</span><span class="t">${esc(hun(o))}<small>한자 · 3단계 ${o.stage === 1 ? '①' : '②'}</small></span><span class="cnt">✗ ${v.w}</span></button>`;
+        return `<button class="wrong-item" data-c="${o.c}"><span class="c hz">${o.c}</span><span class="t">${esc(hun(o))}<small>한자 · ${grpName(o.grp)}</small></span><span class="cnt">✗ ${v.w}</span></button>`;
       }
       const w = WMAP[k.slice(2)];
       return `<button class="wrong-item" data-w="${w.w}"><span class="c hz" style="font-size:1.4rem">${w.w}</span><span class="t">${w.r}<small>${esc(w.m)}</small></span><span class="cnt">✗ ${v.w}</span></button>`;
@@ -1096,7 +1123,7 @@ function renderWrong() {
   card.querySelectorAll('.wrong-item').forEach(b => b.onclick = () => b.dataset.c ? openSheet(b.dataset.c) : speakWord(b.dataset.w));
   $('#wReview').onclick = () => {
     const types = new Set(setup.types.size ? setup.types : TYPES.map(t => t.id));
-    startQuiz(poolFor({ stages: new Set([1, 2]), types, reviewOnly: true }));
+    startQuiz(poolFor({ groups: new Set(ALL_GROUPS), types, reviewOnly: true }));
   };
   $('#wReset').onclick = () => {
     if (confirm('오답 기록을 모두 지울까요?')) { try { localStorage.removeItem(MKEY); } catch (e) {} renderWrong(); }
