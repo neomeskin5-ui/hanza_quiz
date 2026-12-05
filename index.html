@@ -115,7 +115,7 @@
   .tile .hun { font-size: 0.68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tile .hun b { color: var(--red); }
   .tile.bad::after {
-    content: ""; position: absolute; top: 5px; right: 5px;
+    content: ""; position: absolute; top: 18px; left: 6px;
     width: 7px; height: 7px; border-radius: 50%; background: var(--red);
   }
 
@@ -236,6 +236,83 @@
   .wrong-item .cnt { color: var(--red); font-weight: bold; font-size: 0.85rem; }
   .empty { text-align: center; color: var(--muted); padding: 30px 10px; line-height: 1.7; }
 
+  /* ── 게임 · 육칠이 ── */
+  .coins { margin-left: auto; background: #fff3c4; border: 1.5px solid #f2c94c; color: #8a5d00; border-radius: 999px; padding: 5px 12px; font-weight: bold; font-size: 0.9rem; white-space: nowrap; }
+  .coins.pop, .combo.hot { animation: pop .4s ease; }
+  @keyframes pop { 50% { transform: scale(1.3); } }
+  .hello { display: flex; align-items: center; gap: 12px; margin: 2px 0 14px; }
+  .mascot-box { width: 86px; height: 86px; flex: none; cursor: pointer; }
+  .mascot-box.sm { width: 62px; height: 62px; }
+  .mascot-box.lg { width: 150px; height: 150px; margin: 0 auto; }
+  .mascot { width: 100%; height: 100%; overflow: visible; }
+  .bubble { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 10px 12px; font-size: 0.95rem; line-height: 1.5; box-shadow: 3px 3px 0 var(--ink); }
+  .bubble::before, .bubble::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); border-style: solid; border-color: transparent; }
+  .bubble::before { left: -11px; border-width: 8px; border-right-color: var(--ink); border-left-width: 0; }
+  .bubble::after { left: -7px; border-width: 6px; border-right-color: #fff; border-left-width: 0; }
+  .bubble.up::before { left: 50%; top: -11px; transform: translateX(-50%); border-width: 8px; border-top-width: 0; border-right-color: transparent; border-bottom-color: var(--ink); border-left-width: 8px; }
+  .bubble.up::after { left: 50%; top: -7px; transform: translateX(-50%); border-width: 6px; border-top-width: 0; border-right-color: transparent; border-bottom-color: #fff; border-left-width: 6px; }
+  .bubble b { color: var(--red); }
+  .mascot .m-face-happy, .mascot .m-face-sad { display: none; }
+  .m-happy .m-face-normal, .m-super .m-face-normal, .m-sad .m-face-normal { display: none; }
+  .m-happy .m-face-happy, .m-super .m-face-happy, .m-sad .m-face-sad { display: inline; }
+  .mascot .m-body, .mascot .m-arm { transform-box: fill-box; transform-origin: center bottom; }
+  .m-idle .m-body { animation: bob 2.2s ease-in-out infinite; }
+  .m-idle .m-arm-l { animation: wave 2.2s ease-in-out infinite; }
+  .m-idle .m-arm-r { animation: wave 2.2s ease-in-out infinite reverse; }
+  .m-happy .m-body { animation: hop .6s ease-in-out infinite; }
+  .m-super .m-body { animation: superhop .55s ease-in-out infinite; }
+  .m-happy .m-arm-l, .m-super .m-arm-l { animation: weigh .3s ease-in-out infinite alternate; }
+  .m-happy .m-arm-r, .m-super .m-arm-r { animation: weigh .3s ease-in-out infinite alternate-reverse; }
+  .m-sad .m-body { animation: sway 1.6s ease-in-out infinite; }
+  .m-sad .m-arm { transform: translateY(18px); }
+  @keyframes bob { 50% { transform: translateY(-4px); } }
+  @keyframes wave { 50% { transform: translateY(-4px); } }
+  @keyframes hop { 50% { transform: translateY(-9px); } }
+  @keyframes superhop { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-12px) rotate(-7deg); } 75% { transform: translateY(-12px) rotate(7deg); } }
+  @keyframes weigh { from { transform: translateY(-13px); } to { transform: translateY(10px); } }
+  @keyframes sway { 50% { transform: rotate(-4deg) translateY(3px); } }
+
+  .islands { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .island { border: none; border-radius: 20px; padding: 14px 12px 12px; text-align: left; color: var(--ink); box-shadow: 0 5px 0 rgba(60, 40, 15, 0.22); position: relative; overflow: hidden; transition: transform .1s, box-shadow .1s; }
+  .island:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(60, 40, 15, 0.22); }
+  .island .i-emo { font-size: 2.3rem; line-height: 1.1; }
+  .island .i-name { font-weight: bold; font-size: 1.08rem; margin-top: 4px; }
+  .island .i-sub { font-size: 0.72rem; opacity: 0.75; }
+  .island .i-hz { font-size: 1rem; letter-spacing: 2px; margin-top: 6px; opacity: 0.75; }
+  .island .i-stars { position: absolute; top: 10px; right: 10px; font-size: 0.9rem; letter-spacing: -2px; }
+  .star-off { filter: grayscale(1); opacity: 0.3; }
+  .i11 { background: linear-gradient(135deg, #ffe7b3, #ffc46b); }
+  .i12 { background: linear-gradient(135deg, #ffdbe4, #ffa3bb); }
+  .i21 { background: linear-gradient(135deg, #d6f5d3, #92dc8c); }
+  .i22 { background: linear-gradient(135deg, #d5ecff, #8ccaff); }
+  details.custom summary { cursor: pointer; font-weight: bold; color: var(--muted); list-style: none; }
+  details.custom summary::-webkit-details-marker { display: none; }
+  details.custom[open] summary { margin-bottom: 4px; }
+
+  .hud { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+  .pill.coin { background: #fff3c4; color: #8a5d00; }
+  .combo { font-weight: 900; color: var(--red); font-size: 1rem; min-width: 3em; text-align: center; }
+  .track { position: relative; height: 14px; background: #eadcc6; border-radius: 7px; margin: 18px 22px 8px 14px; }
+  .track-fill { height: 100%; border-radius: 7px; background: repeating-linear-gradient(45deg, #ff9f1c 0 10px, #ffbf47 10px 20px); transition: width .4s; }
+  .runner { position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 50%; background: #ffcf4a; border: 2.5px solid #e8890f; display: flex; align-items: center; justify-content: center; font: 900 0.75rem Arial, sans-serif; color: var(--red); transition: left .4s; box-shadow: 0 2px 0 #e8890f; }
+  .flag { position: absolute; right: -22px; top: 50%; transform: translateY(-58%); font-size: 1.15rem; }
+  .track-info { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+  .play-mascot { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .play-mascot .bubble { flex: 1; font-size: 0.92rem; }
+  .gain { display: inline-block; background: #fff3c4; color: #8a5d00; border-radius: 999px; padding: 1px 10px; font-size: 0.9rem; margin-left: 4px; }
+  .fb-emo { font-size: 1.5rem; margin-left: 4px; }
+
+  .confetti { position: fixed; left: 50%; top: 45%; font-size: 22px; pointer-events: none; z-index: 80; animation: fly 1.1s ease-out forwards; }
+  @keyframes fly { 0% { transform: translate(-50%, -50%) scale(.4); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1); opacity: 0; } }
+  .burst { position: fixed; left: 50%; top: 38%; z-index: 90; pointer-events: none; font-weight: 900; font-size: 2.6rem; color: #fff; -webkit-text-stroke: 2px var(--red); text-shadow: 0 4px 0 var(--red); white-space: nowrap; animation: burst 1.3s ease-out forwards; }
+  @keyframes burst { 0% { transform: translate(-50%, -50%) scale(.3) rotate(-10deg); opacity: 0; } 25% { transform: translate(-50%, -50%) scale(1.2) rotate(4deg); opacity: 1; } 70% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -85%) scale(1); opacity: 0; } }
+  .big-stars { font-size: 2.7rem; letter-spacing: 6px; margin: 4px 0 8px; }
+  .big-stars span { display: inline-block; animation: starIn .5s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+  .big-stars span:nth-child(2) { animation-delay: .3s; }
+  .big-stars span:nth-child(3) { animation-delay: .6s; }
+  @keyframes starIn { from { transform: scale(0) rotate(-120deg); } to { transform: scale(1) rotate(0); } }
+  .tile .emo { position: absolute; top: 2px; right: 4px; font-size: 0.8rem; }
+
   @media (max-width: 380px) {
     .tile .big { font-size: 1.7rem; }
     .tile .hun { font-size: 0.6rem; }
@@ -250,12 +327,13 @@
     <div class="seal hz">漢</div>
     <div>
       <h1>초등한자 3단계</h1>
-      <p>3-1 · 3-2 한자 120자 (30자씩 4묶음) · 훈음 · 한자어 · 획순</p>
+      <p>육칠이와 함께하는 한자 모험 · 120자</p>
     </div>
+    <div class="coins" id="coinPill" title="모은 코인">🪙 0</div>
   </div>
   <nav class="tabs">
     <button class="tab on" data-tab="study">📖 공부하기</button>
-    <button class="tab" data-tab="quiz">🎯 퀴즈</button>
+    <button class="tab" data-tab="quiz">🎮 게임</button>
     <button class="tab" data-tab="wrong">🔥 오답노트</button>
   </nav>
 </header>
@@ -269,21 +347,23 @@
       <button class="chip" data-grp="21">3단계② · 1~30번</button>
       <button class="chip" data-grp="22">3단계② · 31~60번</button>
     </div>
-    <p class="sub" style="text-align:left;margin:10px 0 0">한자를 누르면 훈음을 듣고, 획순을 보고, 직접 따라 써 볼 수 있어요.</p>
+    <div class="hello" style="margin-top:14px">
+      <div class="mascot-box m-idle" data-mascot></div>
+      <div class="bubble">한자를 누르면 내가 <b>읽어 주고</b> 획순도 그려 줄게! 나를 눌러 보면… <b>식스, 세븐!</b> 🙌</div>
+    </div>
     <div class="grid" id="studyGrid"></div>
   </section>
 
   <!-- QUIZ -->
   <section id="tab-quiz" class="hidden">
-    <div id="quizSetup" class="card">
-      <div class="label">단계 (30자씩)</div>
-      <div class="seg quad" id="qStage">
-        <button class="chip on" data-grp="11">3단계① · 1~30번</button>
-        <button class="chip on" data-grp="12">3단계① · 31~60번</button>
-        <button class="chip on" data-grp="21">3단계② · 1~30번</button>
-        <button class="chip on" data-grp="22">3단계② · 31~60번</button>
+    <div id="quizSetup">
+      <div class="hello">
+        <div class="mascot-box m-idle" data-mascot></div>
+        <div class="bubble">안녕! 나는 <b>육칠이</b>야. 한자 섬을 골라서 모험을 떠나자!<br><small style="color:var(--muted)">7문제 연속으로 맞히면 <b>67 콤보</b> 보너스!</small></div>
       </div>
-
+      <div class="islands" id="islands"></div>
+      <details class="card custom">
+      <summary>⚙️ 게임 설정 · 여러 섬 섞어서 풀기</summary>
       <div class="label">문제 유형</div>
       <div class="typegrid" id="qTypes"></div>
 
@@ -295,18 +375,32 @@
         <button class="chip" data-n="all">전체</button>
       </div>
 
+      <div class="label">섞어서 풀 섬 고르기</div>
+      <div class="seg quad" id="qStage">
+        <button class="chip on" data-grp="11">3단계① · 1~30번</button>
+        <button class="chip on" data-grp="12">3단계① · 31~60번</button>
+        <button class="chip on" data-grp="21">3단계② · 1~30번</button>
+        <button class="chip on" data-grp="22">3단계② · 31~60번</button>
+      </div>
+
       <div class="count-note" id="qNote"></div>
-      <button class="btn primary full" id="qStart">퀴즈 시작</button>
+      <button class="btn primary full" id="qStart">섞어서 시작</button>
+      </details>
     </div>
 
     <div id="quizPlay" class="hidden">
-      <div class="bar-row">
-        <button class="btn ghost small" id="qQuit">← 그만하기</button>
+      <div class="hud">
+        <button class="btn ghost small" id="qQuit">← 지도로</button>
         <span class="pill r" id="qRound">1라운드</span>
-        <span id="qPos"></span>
-        <span class="pill g" id="qScore">✓ 0</span>
+        <span class="combo" id="qCombo"></span>
+        <span class="pill coin" id="qCoins">🪙 0</span>
       </div>
-      <div class="progress"><i id="qBar" style="width:0%"></i></div>
+      <div class="track"><div class="track-fill" id="qBar" style="width:0%"></div><span class="runner" id="qRunner">67</span><span class="flag">🏁</span></div>
+      <div class="track-info"><span id="qPos"></span><span class="pill g" id="qScore">✓ 0</span></div>
+      <div class="play-mascot">
+        <div class="mascot-box sm m-idle" id="playMascot" data-mascot></div>
+        <div class="bubble" id="playBubble"></div>
+      </div>
       <div id="qBanner"></div>
       <div class="card" id="qCard"></div>
     </div>
@@ -645,6 +739,7 @@ function showTab(name) {
   ['study', 'quiz', 'wrong'].forEach(t => $('#tab-' + t).classList.toggle('hidden', t !== name));
   if (name === 'study') renderStudy();
   if (name === 'wrong') renderWrong();
+  if (name === 'quiz') renderIslands();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
@@ -661,6 +756,7 @@ function renderStudy() {
     const bad = st && st.w > 0 && st.w >= st.c;
     return `<button class="tile${bad ? ' bad' : ''}" data-c="${o.c}">
       <span class="no">${o.no}</span>
+      <span class="emo">${EMO[o.c] || ''}</span>
       <div class="big hz">${o.c}</div>
       <div class="hun">${o.h.split(',')[0]} <b>${o.e.split(/[,(]/)[0]}</b></div>
     </button>`;
@@ -808,17 +904,22 @@ $('#qStart').addEventListener('click', () => {
 // ═══════════════════════════════════════════════════════════
 // 퀴즈 진행
 // ═══════════════════════════════════════════════════════════
-const Q = { queue: [], idx: 0, round: 1, wrongs: [], correct: 0, attempts: 0, answered: false, token: 0, writer: null, hinted: false };
+const Q = { queue: [], idx: 0, round: 1, wrongs: [], correct: 0, attempts: 0, answered: false, token: 0, writer: null, hinted: false,
+  combo: 0, maxCombo: 0, gameCoins: 0, firstTotal: 0, firstCorrect: 0, island: null };
 
-function startQuiz(questions) {
+function startQuiz(questions, island) {
   if (!questions.length) return;
-  Object.assign(Q, { queue: questions.map(q => ({ ...q })), idx: 0, round: 1, wrongs: [], correct: 0, attempts: 0 });
+  Object.assign(Q, { queue: questions.map(q => ({ ...q })), idx: 0, round: 1, wrongs: [], correct: 0, attempts: 0,
+    combo: 0, maxCombo: 0, gameCoins: 0, firstTotal: questions.length, firstCorrect: 0, island: island || null });
   showTab('quiz');
   $('#quizSetup').classList.add('hidden');
   $('#quizDone').classList.add('hidden');
   $('#quizPlay').classList.remove('hidden');
   $('#qBanner').innerHTML = '';
+  updateHud();
   renderQ();
+  const isl = Q.island && ISLANDS.find(i => i.g === Q.island);
+  say('playBubble', isl ? `<b>${isl.emo} ${isl.name}</b> 모험 시작! ${esc(pick(ASK[Q.queue[0].type]))}` : `모험 시작! ${esc(pick(ASK[Q.queue[0].type]))}`);
 }
 function quitQuiz() {
   Q.token++;
@@ -827,6 +928,7 @@ function quitQuiz() {
   $('#quizPlay').classList.add('hidden');
   $('#quizDone').classList.add('hidden');
   $('#quizSetup').classList.remove('hidden');
+  renderIslands();
   updateNote();
 }
 $('#qQuit').addEventListener('click', quitQuiz);
@@ -873,6 +975,9 @@ function renderQ() {
   $('#qPos').textContent = `${Q.idx + 1} / ${Q.queue.length}`;
   $('#qScore').textContent = `✓ ${Q.correct}`;
   $('#qBar').style.width = `${(Q.idx / Q.queue.length) * 100}%`;
+  $('#qRunner').style.left = `${(Q.idx / Q.queue.length) * 100}%`;
+  setMood('playMascot', 'idle');
+  say('playBubble', esc(pick(ASK[q.type])));
 
   const card = $('#qCard');
   const tname = `<span class="qtype">${TMAP[q.type].name}</span>`;
@@ -989,6 +1094,7 @@ function finish(ok, note) {
   recordResult(`${q.kind}:${q.key}`, ok);
   if (ok) { Q.correct++; sfxOk(); } else { Q.wrongs.push(q); sfxNg(); }
   $('#qScore').textContent = `✓ ${Q.correct}`;
+  const gained = gameReact(ok);
 
   const token = Q.token;
   const last = Q.idx + 1 >= Q.queue.length;
@@ -999,7 +1105,7 @@ function finish(ok, note) {
     detail = `<div class="fb-char">
         <div class="tian" id="fbWriter"></div>
         <div class="fb-info">
-          <div class="fb-hun"><span class="hz" style="font-size:1.6rem">${o.c}</span> ${hunHtml(o)}</div>
+          <div class="fb-hun"><span class="hz" style="font-size:1.6rem">${o.c}</span> ${hunHtml(o)}${EMO[o.c] ? `<span class="fb-emo">${EMO[o.c]}</span>` : ''}</div>
           <div class="sub" style="text-align:left" id="fbStrokes"></div>
           <div class="btnrow" style="justify-content:flex-start">
             <button class="speak-btn" id="fbSpeak">🔊 읽기</button>
@@ -1019,7 +1125,7 @@ function finish(ok, note) {
       <div class="sentence">${sentenceHtml(w, 'both')}</div>`;
   }
   $('#qFb').innerHTML = `<div class="fb ${ok ? 'ok' : 'ng'}">
-      <div class="fb-title">${ok ? '🎉 정답이에요!' : '😅 아쉬워요!'}</div>
+      <div class="fb-title">${ok ? `🎉 정답!<span class="gain">+${gained} 🪙</span>` : '😅 아쉬워요! 다음 라운드에 다시 나와요'}</div>
       ${note ? `<div style="margin:-4px 0 10px;font-size:.9rem">${esc(note)}</div>` : ''}
       ${detail}
       <button class="btn primary full next-btn" id="qNext">${last ? '결과 보기 →' : '다음 문제 →'}</button>
@@ -1068,6 +1174,10 @@ function nextQ() {
     Q.idx = 0;
     Q.round++;
     $('#qBanner').innerHTML = `<div class="round-banner">🔁 ${Q.round}라운드 — 틀린 ${Q.queue.length}문제를 다시 풀어요!</div>`;
+    renderQ();
+    say('playBubble', `틀린 <b>${Q.queue.length}문제</b> 다시 도전! 이번엔 다 맞히자 💪`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
   }
   renderQ();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1076,25 +1186,39 @@ function nextQ() {
 function showDone() {
   Q.token++;
   $('#quizPlay').classList.add('hidden');
-  const acc = Math.round(Q.correct / Math.max(Q.attempts, 1) * 100);
+  const first = Q.firstCorrect / Math.max(Q.firstTotal, 1);
+  const stars = first >= 0.9 ? 3 : first >= 0.7 ? 2 : 1;
+  if (Q.island) saveBest(Q.island, stars);
+  const isl = Q.island ? ISLANDS.find(i => i.g === Q.island) : null;
+  const msg = stars === 3 ? '완벽해! 너는 진짜 <b>한자왕</b>이야! 식스~ 세븐! 🙌'
+    : stars === 2 ? '아주 잘했어! 별 3개까지 <b>거의 다</b> 왔어!'
+    : '끝까지 다 풀었어! 다시 하면 <b>별이 늘어날</b> 거야!';
   const el = $('#quizDone');
-  el.innerHTML = `<div class="trophy">🏆</div>
-    <h2 style="margin:6px 0">모두 맞혔어요!</h2>
-    <p class="sub">틀린 문제까지 끝까지 다 풀었어요. 정말 잘했어요!</p>
+  el.innerHTML = `
+    <div class="mascot-box lg m-super" data-mascot></div>
+    <h2 style="margin:8px 0 0">${isl ? `${isl.emo} ${isl.name} 클리어!` : '🏆 모험 클리어!'}</h2>
+    <div class="big-stars">${[0, 1, 2].map(i => `<span class="${i < stars ? '' : 'star-off'}">⭐</span>`).join('')}</div>
+    <div class="bubble up" style="display:inline-block;margin:2px 0 6px">${msg}</div>
     <div class="stats">
-      <div class="stat"><b>${Q.attempts}</b><span>총 시도</span></div>
-      <div class="stat"><b style="color:var(--green)">${Q.correct}</b><span>정답</span></div>
+      <div class="stat"><b style="color:#8a5d00">+${Q.gameCoins}</b><span>코인</span></div>
+      <div class="stat"><b style="color:var(--red)">${Q.maxCombo}</b><span>최고 콤보</span></div>
+      <div class="stat"><b style="color:var(--green)">${Math.round(first * 100)}%</b><span>한 번에 정답</span></div>
       <div class="stat"><b style="color:var(--gold)">${Q.round}</b><span>라운드</span></div>
-      <div class="stat"><b style="color:var(--red)">${acc}%</b><span>정확도</span></div>
     </div>
     <div class="btnrow">
-      <button class="btn ghost" id="dSetup">설정으로</button>
-      <button class="btn primary" id="dAgain">새 문제로 다시</button>
+      <button class="btn ghost" id="dSetup">🗺️ 지도로</button>
+      <button class="btn primary" id="dAgain">🔁 다시 도전</button>
     </div>`;
   el.classList.remove('hidden');
+  initMascots(el);
   $('#dSetup').onclick = quitQuiz;
-  $('#dAgain').onclick = () => { const pool = poolFor(setup); startQuiz(setup.n === 'all' ? pool : pool.slice(0, setup.n)); };
+  $('#dAgain').onclick = () => {
+    if (Q.island) { startIsland(Q.island); return; }
+    const pool = poolFor(setup);
+    startQuiz(setup.n === 'all' ? pool : pool.slice(0, setup.n));
+  };
   sfxFanfare();
+  setTimeout(() => confetti(40, ['⭐', '🎉', '✨', '6️⃣', '7️⃣', '🏆']), 200);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1130,9 +1254,212 @@ function renderWrong() {
   };
 }
 
+// ═══════════════════════════════════════════════════════════
+// 게임 요소: 육칠이 · 코인 · 콤보 · 섬 · 그림 힌트
+// ═══════════════════════════════════════════════════════════
+const EMO = {
+  '古':'🏺','今':'⏰','問':'❓','答':'💬','活':'🐟','用':'🔧','出':'🚀','入':'🚪','書':'📖','室':'🏠',
+  '飮':'🥤','食':'🍚','雨':'☔','氣':'♨️','居':'🛋️','急':'🚨','弱':'🥺','散':'🍃','風':'🌬️','霜':'❄️',
+  '溫':'🍵','熱':'🔥','文':'✍️','字':'🔤','運':'🚚','平':'🟰','和':'🕊️','言':'🗣️','行':'🚶','孝':'👴',
+  '有':'✅','無':'❌','紙':'📄','筆':'🖌️','血':'🩸','肉':'🍖','正':'⭕','品':'🎁','市':'🏪','斗':'🪣',
+  '主':'🔑','世':'🌍','王':'🤴','國':'🗺️','立':'🧍','來':'🛬','登':'⛰️','代':'🔄','音':'🎵','夕':'🌇',
+  '寒':'🥶','冷':'🌡️','氷':'🧊','車':'🛒','住':'🛏️','敎':'🏫','習':'📝','衣':'👕','雪':'☃️','先':'🥇',
+  '凡':'✨','事':'💼','美':'🌸','萬':'🔢','道':'🛤️','路':'🛣️','村':'🏘️','面':'😊','晝':'☀️','夜':'🌙',
+  '野':'🌾','歌':'🎤','當':'👍','場':'🏟️','合':'🧩','同':'👯','強':'💪','幸':'🍀','安':'😌','福':'🧧',
+  '服':'👘','角':'🐂','形':'🔷','動':'⚙️','淸':'💧','午':'🕛','庭':'🌳','離':'👋','相':'🤗','助':'🦸',
+  '姉':'👩','妹':'👧','未':'⏳','直':'📏','億':'💰','加':'➕','洞':'🏞️','里':'🏡','邑':'🏙️','光':'💡',
+  '危':'⚠️','競':'🏁','走':'🏃','勝':'🏆','敗':'😭','洋':'🌊','共':'🤲','朝':'🌅','技':'🛠️','史':'📜',
+  '別':'🔀','原':'🌱','料':'⚖️','植':'🪴','投':'⚾','退':'🔙','協':'🤝','打':'🔨','末':'🔚','師':'🧑‍🏫',
+};
+const ISLANDS = [
+  { g: 11, emo: '🏯', name: '옛날 마을' },
+  { g: 12, emo: '👑', name: '임금님 성' },
+  { g: 21, emo: '🎤', name: '노래 숲' },
+  { g: 22, emo: '🏁', name: '달리기 바다' },
+];
+const ASK = {
+  h2r: ['이 한자, 무슨 뜻일까?', '훈이랑 음을 맞혀 봐!', '본 적 있지? 기억해 봐!'],
+  r2h: ['어떤 한자일까? 찾아 줘!', '모양을 떠올려 봐!'],
+  mix: ['뜻을 합치면 어떤 낱말이 될까?', '두 한자를 붙여 볼까?'],
+  mean: ['이 뜻을 가진 한자어는?', '뜻을 잘 읽고 골라 봐!'],
+  read: ['밑줄 친 한자, 어떻게 읽지?', '소리 내서 읽어 볼까?'],
+  fill: ['알맞은 한자어를 골라 줘!', '문장에 꼭 맞는 한자는?'],
+  draw: ['손가락으로 직접 써 볼까?', '첫 획부터 차근차근!', '획순 대장 도전!'],
+};
+const YAY = ['딩동댕! 천재인데?', '와, 한자 박사님이다!', '바로 그거야!', '최고! 육칠이 춤춘다~', '척척박사 등장!', '대단해! 손이 저절로 올라가!'];
+const OOPS = ['괜찮아! 다음엔 꼭 맞힐 거야', '아깝다~ 정답 한번 보고 가자', '육칠이도 처음엔 틀렸어!', '틀려도 다시 나오니까 걱정 마!'];
+
+// 육칠이: 몸통에 "67"이 있고, 신나면 손바닥을 번갈아 올렸다 내리는 캐릭터
+function mascotSVG() {
+  return `<svg class="mascot" viewBox="0 0 140 140" aria-hidden="true">
+  <ellipse cx="70" cy="134" rx="32" ry="5" fill="rgba(0,0,0,.13)"/>
+  <g class="m-body">
+    <g class="m-arm m-arm-l">
+      <path d="M40 84 Q24 78 20 60" stroke="#f39a12" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <ellipse cx="19" cy="54" rx="13" ry="6" fill="#ffd25e" stroke="#e8890f" stroke-width="2.5"/>
+    </g>
+    <g class="m-arm m-arm-r">
+      <path d="M100 84 Q116 78 120 60" stroke="#f39a12" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <ellipse cx="121" cy="54" rx="13" ry="6" fill="#ffd25e" stroke="#e8890f" stroke-width="2.5"/>
+    </g>
+    <path d="M60 41 Q61 22 72 32 Q78 17 85 39 Z" fill="#ffd25e" stroke="#e8890f" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="30" y="36" width="80" height="94" rx="40" fill="#ffc83d" stroke="#e8890f" stroke-width="3"/>
+    <ellipse cx="66" cy="54" rx="24" ry="9" fill="#fff" opacity=".3"/>
+    <circle cx="46" cy="87" r="6.5" fill="#ff7f7f" opacity=".55"/>
+    <circle cx="94" cy="87" r="6.5" fill="#ff7f7f" opacity=".55"/>
+    <g class="m-face-normal">
+      <ellipse cx="56" cy="73" rx="6" ry="8" fill="#2a2018"/><ellipse cx="84" cy="73" rx="6" ry="8" fill="#2a2018"/>
+      <circle cx="58" cy="70" r="2.3" fill="#fff"/><circle cx="86" cy="70" r="2.3" fill="#fff"/>
+      <path d="M62 89 Q70 96 78 89" stroke="#2a2018" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="m-face-happy">
+      <path d="M49 75 Q56 65 63 75" stroke="#2a2018" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M77 75 Q84 65 91 75" stroke="#2a2018" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M60 87 Q70 104 80 87 Z" fill="#c0392b" stroke="#2a2018" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M64.5 95 Q70 100 75.5 95 Q70 92 64.5 95 Z" fill="#ff8a8a"/>
+    </g>
+    <g class="m-face-sad">
+      <path d="M48 67 L61 62" stroke="#2a2018" stroke-width="3" stroke-linecap="round"/>
+      <path d="M92 67 L79 62" stroke="#2a2018" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="56" cy="76" rx="5" ry="6" fill="#2a2018"/><ellipse cx="84" cy="76" rx="5" ry="6" fill="#2a2018"/>
+      <path d="M62 95 Q70 88 78 95" stroke="#2a2018" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M90 81 Q94 89 90 92 Q86 89 90 81 Z" fill="#6ec6ff"/>
+    </g>
+    <rect x="51" y="102" width="38" height="21" rx="10.5" fill="#fff" stroke="#e8890f" stroke-width="2.5"/>
+    <text x="70" y="118" text-anchor="middle" font-size="16" font-weight="900" fill="#b8322a" font-family="Arial Black, Arial, sans-serif">67</text>
+  </g>
+</svg>`;
+}
+function setMood(el, mood, ms) {
+  if (typeof el === 'string') el = document.getElementById(el);
+  if (!el) return;
+  el.classList.remove('m-idle', 'm-happy', 'm-sad', 'm-super');
+  el.classList.add('m-' + mood);
+  clearTimeout(el._mt);
+  if (ms) el._mt = setTimeout(() => setMood(el, 'idle'), ms);
+}
+function say(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+function initMascots(root) {
+  (root || document).querySelectorAll('[data-mascot]').forEach(el => {
+    if (!el.firstElementChild) el.innerHTML = mascotSVG();
+    el.onclick = () => { setMood(el, 'super', 1500); sfx67(); };
+  });
+}
+function sfx67() {
+  try {
+    tone(392, 0, 0.16, 'square', 0.1);
+    tone(523.25, 0.2, 0.22, 'square', 0.1);
+    [784, 988, 1175].forEach((f, i) => tone(f, 0.48 + i * 0.08, 0.25, 'triangle', 0.14));
+  } catch (e) {}
+}
+function confetti(n, set) {
+  const em = set || ['⭐', '✨', '🎉', '💛', '🧡'];
+  for (let i = 0; i < n; i++) {
+    const sp = document.createElement('span');
+    sp.className = 'confetti';
+    sp.textContent = pick(em);
+    const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 150;
+    sp.style.setProperty('--dx', Math.cos(a) * d + 'px');
+    sp.style.setProperty('--dy', Math.sin(a) * d - 40 + 'px');
+    sp.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+    sp.style.animationDelay = (Math.random() * 0.15) + 's';
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 1500);
+  }
+}
+function burst(text) {
+  const b = document.createElement('div');
+  b.className = 'burst';
+  b.textContent = text;
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 1400);
+}
+
+const CKEY = 'hanja3_coins';
+function getCoins() { try { return +localStorage.getItem(CKEY) || 0; } catch (e) { return 0; } }
+function addCoins(n) {
+  const v = getCoins() + n;
+  try { localStorage.setItem(CKEY, v); } catch (e) {}
+  const pEl = $('#coinPill');
+  pEl.textContent = '🪙 ' + v;
+  pEl.classList.remove('pop'); void pEl.offsetWidth; pEl.classList.add('pop');
+}
+const BKEY = 'hanja3_best';
+function loadBest() { try { return JSON.parse(localStorage.getItem(BKEY)) || {}; } catch (e) { return {}; } }
+function saveBest(g, st) {
+  const b = loadBest();
+  if (!b[g] || st > b[g]) { b[g] = st; try { localStorage.setItem(BKEY, JSON.stringify(b)); } catch (e) {} }
+}
+
+function renderIslands() {
+  const best = loadBest();
+  $('#islands').innerHTML = ISLANDS.map(i => {
+    const st = best[i.g] || 0;
+    const hz = CHARS.filter(o => o.grp === i.g).slice(0, 5).map(o => o.c).join('');
+    return `<button class="island i${i.g}" data-g="${i.g}">
+      <span class="i-stars">${'⭐'.repeat(st)}${'<span class="star-off">⭐</span>'.repeat(3 - st)}</span>
+      <div class="i-emo">${i.emo}</div>
+      <div class="i-name">${i.name}</div>
+      <div class="i-sub">${grpName(i.g)}</div>
+      <div class="i-hz hz">${hz}…</div>
+    </button>`;
+  }).join('');
+  $('#islands').querySelectorAll('.island').forEach(b => b.onclick = () => startIsland(+b.dataset.g));
+}
+function startIsland(g) {
+  const types = setup.types.size ? setup.types : new Set(TYPES.map(t => t.id));
+  const pool = poolFor({ groups: new Set([g]), types });
+  startQuiz(setup.n === 'all' ? pool : pool.slice(0, setup.n), g);
+}
+
+function updateHud() {
+  $('#qCoins').textContent = '🪙 ' + Q.gameCoins;
+  const c = $('#qCombo');
+  c.textContent = Q.combo >= 2 ? `🔥 ${Q.combo}` : '';
+  c.classList.remove('hot'); void c.offsetWidth;
+  if (Q.combo >= 2) c.classList.add('hot');
+}
+// 정답/오답에 따라 코인·콤보·육칠이 반응을 처리하고 얻은 코인을 돌려줘요
+function gameReact(ok) {
+  let gained = 0;
+  if (ok) {
+    Q.combo++;
+    Q.maxCombo = Math.max(Q.maxCombo, Q.combo);
+    if (Q.round === 1) Q.firstCorrect++;
+    gained = 10 + (Q.combo >= 3 ? 5 : 0);
+    if (Q.combo === 7) {
+      gained += 67;
+      setTimeout(() => { burst('6 7 콤보!!'); sfx67(); confetti(30, ['6️⃣', '7️⃣', '⭐', '🎉', '✨']); }, 250);
+      setMood('playMascot', 'super', 2800);
+      say('playBubble', '<b>식스~ 세븐!!</b> 7연속 정답! 보너스 <b>+67</b> 코인!');
+    } else if (Q.combo === 6) {
+      setTimeout(() => burst('식스!'), 200);
+      confetti(16);
+      setMood('playMascot', 'happy', 2000);
+      say('playBubble', '6연속! 하나만 더 맞히면 <b>67 콤보</b>야!');
+    } else {
+      if (Q.combo > 7 && Q.combo % 5 === 0) setTimeout(() => burst(`🔥 ${Q.combo} 콤보!`), 200);
+      confetti(Q.combo >= 3 ? 14 : 9);
+      setMood('playMascot', 'happy', 1800);
+      say('playBubble', esc(pick(YAY)) + (Q.combo >= 3 ? ` <b>${Q.combo}연속!</b>` : ''));
+    }
+    Q.gameCoins += gained;
+    addCoins(gained);
+  } else {
+    Q.combo = 0;
+    setMood('playMascot', 'sad', 2400);
+    say('playBubble', esc(pick(OOPS)));
+  }
+  updateHud();
+  return gained;
+}
+
 // 시작
+$('#coinPill').textContent = '🪙 ' + getCoins();
+initMascots();
 renderStudy();
 renderSetup();
+renderIslands();
 </script>
 </body>
 </html>
