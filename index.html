@@ -146,6 +146,110 @@
   .word-chip .r { color: var(--red); font-weight: bold; margin-left: 4px; }
   .word-chip .m { display: block; color: var(--muted); font-size: 0.72rem; }
 
+
+  /* ── 과별 학습 ── */
+  .seg.duo { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
+  .lesson-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lesson-card { text-align: left; border: 2px solid var(--ink); border-radius: 16px; padding: 10px 12px; background: #fff7e6; box-shadow: 3px 3px 0 var(--ink); color: var(--ink); }
+  .lesson-card.s2 { background: #eef6ff; }
+  .lesson-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .lc-top { display: flex; justify-content: space-between; align-items: center; font-size: .75rem; }
+  .lc-no { background: var(--red); color: #fff; border-radius: 999px; padding: 2px 9px; font-weight: bold; font-size: .78rem; }
+  .lc-title { font-weight: bold; margin: 6px 0 2px; font-size: .95rem; line-height: 1.3; }
+  .lc-chars { font-size: 1.05rem; letter-spacing: 1px; color: #6b4a2b; word-break: break-all; }
+  .lc-sub { font-size: .7rem; color: var(--muted); margin-top: 3px; }
+  .lesson-nav { display: flex; justify-content: space-between; align-items: center; }
+  .lesson-head { margin: 12px 0; padding: 14px; border-radius: 18px; background: linear-gradient(135deg, #ffe7b8, #ffd2c2); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .lesson-head.s2 { background: linear-gradient(135deg, #d9ecff, #e3dcff); }
+  .lesson-head h2 { margin: 6px 0 2px; font-size: 1.3rem; }
+  .lh-sub { font-size: .8rem; color: var(--muted); }
+  .sec-t { font-weight: bold; margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sec-t small { font-weight: normal; color: var(--muted); font-size: .75rem; }
+  .card.story p { line-height: 2.05; margin: 4px 0; font-size: 1rem; }
+  .card.story .sec-t { margin-top: 0; }
+  .tok { border: none; background: #fff0ec; border-bottom: 2px solid var(--red); border-radius: 6px; padding: 0 3px; margin: 0 1px; color: var(--red); font-size: 1.05rem; line-height: 1.4; }
+  .tok small { color: var(--ink); font-size: .78rem; margin-left: 1px; }
+  .hint-s { font-size: .75rem; color: var(--muted); text-align: right; }
+  .empty-s { color: var(--muted); text-align: center; font-size: .9rem; }
+  .lgrid { grid-template-columns: repeat(4, 1fr); }
+  .card.idiom { margin-top: 16px; background: #fffaf0; text-align: center; }
+  .card.idiom .sec-t { margin-top: 0; justify-content: center; }
+  .idi-chars { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .idi-c { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4px 8px; min-width: 58px; }
+  .idi-c .hz { font-size: 1.9rem; line-height: 1.2; color: var(--red); }
+  .idi-c.ext .hz { color: var(--ink); }
+  .idi-c.on { background: #fff1b8; }
+  .idi-c small { font-size: .68rem; color: var(--muted); }
+  .idi-r { font-weight: bold; font-size: 1.1rem; margin: 8px 0 2px; }
+  .idi-m { font-size: .9rem; color: #5a4632; }
+  .lesson-go { margin: 18px 0 8px; }
+  .word-pop { position: fixed; left: 50%; bottom: -260px; transform: translateX(-50%); width: min(92vw, 420px); z-index: 60; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); padding: 14px 16px; text-align: center; transition: bottom .25s ease; }
+  .word-pop.on { bottom: 18px; }
+  .wp-x { position: absolute; top: 4px; right: 10px; border: none; background: none; font-size: 1.4rem; color: var(--muted); }
+  .wp-w { font-size: 2rem; } .wp-r { color: var(--red); font-weight: bold; font-size: 1.1rem; } .wp-m { font-size: .9rem; margin: 4px 0 8px; }
+  .wp-c { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .wp-ch { border: 1px solid var(--line); background: #fff8ee; border-radius: 10px; padding: 4px 8px; font-size: .8rem; }
+  .wp-ch .hz { font-size: 1.1rem; } .wp-ch.ext { background: #f3f3f3; }
+  /* 시트: 부수·어원·뜻과 활용 */
+  .sinfo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .si { background: #fff8ee; border: 1px solid var(--line); border-radius: 12px; padding: 6px 4px; text-align: center; font-size: .72rem; color: var(--muted); display: flex; flex-direction: column; }
+  .si b { font-size: 1.35rem; color: var(--ink); line-height: 1.3; }
+  .self-rad { text-align: center; font-size: .8rem; margin-top: 6px; color: #6b4a2b; }
+  .etym { margin-top: 10px; background: linear-gradient(#fbf1dc, #f5e6c6); border-radius: 12px; padding: 10px 12px; font-size: .92rem; line-height: 1.6; border: 1px solid #e3cfa5; }
+  .et-t { font-weight: bold; margin-bottom: 2px; } .et-t small { font-weight: normal; color: var(--muted); }
+  .bw { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .9rem; }
+  .bw-h { border: none; background: #fff0ec; border-radius: 8px; padding: 2px 8px; font-weight: bold; color: var(--red); font-size: .95rem; }
+  .bw-h .hz { font-size: 1.1rem; }
+  .bw-m { margin-left: 4px; } .bw-g { color: var(--muted); margin-left: 4px; }
+  .bw-s { color: #5a4632; margin-top: 4px; font-size: .86rem; }
+  .hl-w { color: var(--red); }
+  .mini-tile.ext { opacity: .75; }
+  /* 새 문제 유형 */
+  .etym-q { background: #fbf1dc; border: 1px solid #e3cfa5; border-radius: 12px; padding: 12px; line-height: 1.7; margin: 8px 0 12px; }
+  .common-box { text-align: center; font-size: 2rem; margin: 10px 0 14px; background: #fff8ee; border-radius: 14px; padding: 10px; }
+  .common-box i { font-style: normal; color: var(--muted); margin: 0 4px; }
+  .sq { display: inline-block; color: var(--red); font-weight: bold; }
+  .idiom-q { display: flex; justify-content: center; gap: 6px; font-size: 2.2rem; margin: 6px 0 14px; }
+  .idiom-q span { background: #fff; border: 2px solid var(--ink); border-radius: 12px; width: 58px; height: 64px; display: flex; align-items: center; justify-content: center; }
+  .idiom-q .sq { background: #fff1b8; }
+  .cmp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .cmp-i { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; font-size: .82rem; }
+  .cmp-i .hz { font-size: 1.15rem; } .cmp-i.ok { border-color: var(--green); background: #eaf7ef; }
+  .cmp-h { margin-top: 10px; font-size: .9rem; line-height: 1.6; background: #fff8ee; border-radius: 10px; padding: 8px 10px; }
+  .cmp-h .hz { font-size: 1.15rem; }
+  .pair-list { display: grid; gap: 6px; margin-top: 8px; }
+  .pl { display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: .85rem; }
+  .pl .hz { font-size: 1.3rem; } .pl.ok { border-color: var(--green); background: #eaf7ef; }
+  .idi-fb { text-align: center; margin-top: 4px; }
+
+
+  /* ── 낱장 카드 ── */
+  .seg.trio { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-bottom: 12px; }
+  .seg.trio .chip { padding-left: 4px; padding-right: 4px; font-size: .85rem; }
+  .fc-range { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .fc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .fc-wrap { perspective: 1200px; margin: 14px 0; }
+  .fcard { position: relative; height: 340px; transition: transform .5s; transform-style: preserve-3d; cursor: pointer; }
+  .fcard.flip { transform: rotateY(180deg); }
+  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; }
+  .fc-front { background: linear-gradient(160deg, #fff8e6, #ffe6c9); }
+  .fc-back { background: linear-gradient(160deg, #eefaf1, #ddf0ff); transform: rotateY(180deg); overflow-y: auto; justify-content: flex-start; padding-top: 22px; }
+  .fc-no { position: absolute; top: 10px; left: 14px; font-size: .75rem; color: var(--muted); }
+  .fc-emo { font-size: 2rem; }
+  .fc-big { font-size: 9rem; line-height: 1.1; }
+  .fc-big.small { font-size: 4.5rem; }
+  .fc-q { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+  .fc-hun { font-size: 1.8rem; font-weight: bold; margin: 6px 0; }
+  .fc-hun b { color: var(--red); }
+  .fc-tap { position: absolute; bottom: 12px; font-size: .8rem; color: var(--muted); }
+  .fc-meta { font-size: .85rem; color: #5a4632; }
+  .fc-et { font-size: .82rem; line-height: 1.55; background: rgba(255,255,255,.7); border-radius: 10px; padding: 6px 10px; margin-top: 8px; }
+  .fc-words { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; font-size: .85rem; }
+  .fc-words span { background: #fff; border-radius: 8px; padding: 2px 8px; }
+  .fc-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ok-btn { background: var(--green); color: #fff; border: none; }
+  .ng-btn { background: #fff0ec; color: var(--red); border: 1.5px solid var(--red); }
+
   /* ── Quiz ── */
   .typegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .tchip {
@@ -411,6 +515,14 @@
 <main>
   <!-- STUDY -->
   <section id="tab-study">
+    <div class="seg trio" id="studyMode">
+      <button class="chip on" data-m="lesson">📚 과별 학습</button>
+      <button class="chip" data-m="card">🃏 낱장 카드</button>
+      <button class="chip" data-m="grid">🔤 모아보기</button>
+    </div>
+    <div id="lessonPane"></div>
+    <div id="cardPane" class="hidden"></div>
+    <div id="gridPane" class="hidden">
     <div class="seg quad" id="studyStage">
       <button class="chip on" data-grp="11">3단계① · 1~30번</button>
       <button class="chip" data-grp="12">3단계① · 31~60번</button>
@@ -422,6 +534,7 @@
       <div class="bubble">한자를 누르면 내가 <b>읽어 주고</b> 획순도 그려 줄게! 나를 눌러 보면… <b>식스, 세븐!</b> 🙌</div>
     </div>
     <div class="grid" id="studyGrid"></div>
+    </div>
   </section>
 
   <!-- QUIZ -->
@@ -552,6 +665,296 @@ const hun = o => `${o.h} ${o.e}${o.x ? ', ' + o.x : ''}`;
 const hunHtml = o => `${o.h} <b>${o.e}</b>${o.x ? ', ' + o.x.replace(/(\S+)$/, '<b>$1</b>') : ''}`;
 
 // ═══════════════════════════════════════════════════════════
+// 📚 교재(방구팔삼월 3단계①) 방식 학습 데이터
+//   부수 · 총획 · 간체/병음 · 어원(우리말로 다시 풀어 씀) · 뜻과 활용
+//   예문은 모두 이 앱을 위해 새로 지은 문장이에요.
+// ═══════════════════════════════════════════════════════════
+// [부수(키|변형), 부수 외 획수, 총획, 간체, 병음, 어원, [[한자어, 독음, 뜻, 예문]...]]
+const BK = {
+  '古': ['口', 2, 5, '', 'gǔ', '열(十) 사람의 입(口)을 거쳐 전해 내려올 만큼 오래된 이야기라는 데서 ‘옛’', [
+    ['古木','고목','오래 자란 큰 나무','마을 앞 {}에 까치가 둥지를 틀었습니다.'],
+    ['古今','고금','옛날과 지금','할아버지는 {}의 재미있는 이야기를 많이 알고 계십니다.']]],
+  '今': ['人', 2, 4, '', 'jīn', '지붕 아래 사람들이 한데 모여 있는 바로 이때라는 데서 ‘이제, 지금’', [
+    ['今方','금방','바로 조금 전, 또는 곧','동생은 {} 울다가 금세 웃었습니다.'],
+    ['今日','금일','오늘','{} 저녁에는 비가 온다고 합니다.']]],
+  '問': ['口', 8, 11, '问', 'wèn', '문(門) 앞에서 입(口)을 열어 안에 있는 사람에게 묻는 모습에서 ‘물을’', [
+    ['問安','문안','웃어른께 안부를 여쭘','설날 아침 할머니께 {} 인사를 드렸습니다.'],
+    ['問題','문제','답을 구하는 물음','수학 {}를 끝까지 혼자 풀었습니다.']]],
+  '答': ['竹', 6, 12, '', 'dá', '대나무(竹) 쪽에 적어 보낸 글에 꼭 맞게(合) 답을 써 보낸다는 데서 ‘대답할’', [
+    ['對答','대답','부르거나 묻는 말에 답함','선생님이 이름을 부르자 큰 소리로 {}했습니다.'],
+    ['問答','문답','묻고 대답함','친구와 한자 {} 놀이를 했습니다.']]],
+  '活': ['水|氵', 6, 9, '', 'huó', '물(氵)이 혀(舌)를 촉촉하게 적셔 주어 생기가 돈다는 데서 ‘살’', [
+    ['活用','활용','이리저리 잘 이용함','남은 상자를 {}해서 장난감 집을 만들었습니다.'],
+    ['活動','활동','몸을 움직여 일을 함','방과 후 {}으로 탁구를 배웁니다.']]],
+  '用': ['用', 0, 5, '', 'yòng', '물건을 담아 쓰던 통 모양을 본떠 ‘쓸’', [
+    ['利用','이용','필요에 맞게 씀','도서관을 {}해 숙제를 했습니다.'],
+    ['用品','용품','어떤 일에 쓰는 물품','새 학기 학습 {}을 준비했습니다.']]],
+  '出': ['凵', 3, 5, '', 'chū', '산봉우리 위에 또 산봉우리가 솟아 밖으로 뻗어 나가는 모습에서 ‘날, 나갈’', [
+    ['出品','출품','전시회나 대회에 작품을 냄','그림 대회에 내가 그린 그림을 {}했습니다.'],
+    ['出入','출입','나가고 들어옴','공사 중인 곳은 {}을 막아 두었습니다.']]],
+  '入': ['入', 0, 2, '', 'rù', '뾰족한 끝이 안쪽으로 파고 들어가는 모양에서 ‘들’', [
+    ['入口','입구','들어가는 문','놀이공원 {}에서 친구를 만났습니다.'],
+    ['入學','입학','학교에 들어감','동생이 올봄에 초등학교에 {}합니다.']]],
+  '書': ['曰', 6, 10, '书', 'shū', '붓(聿)을 들고 말하듯(曰) 생각을 적어 내려간다는 데서 ‘글’', [
+    ['書堂','서당','옛날에 한문을 가르치던 곳','옛날 아이들은 {}에서 천자문을 배웠습니다.'],
+    ['讀書','독서','책을 읽음','주말마다 가족이 함께 {}를 합니다.']]],
+  '室': ['宀', 6, 9, '', 'shì', '집(宀) 안에서 사람이 이르러(至) 머무는 곳이라는 데서 ‘방, 집’', [
+    ['敎室','교실','학생들이 공부하는 방','쉬는 시간에 {} 창문을 활짝 열었습니다.'],
+    ['溫室','온실','따뜻하게 만든 식물 기르는 집','겨울에도 {} 안에는 딸기가 자랍니다.']]],
+  '飮': ['食', 4, 13, '饮', 'yǐn', '밥(食) 앞에서 입을 크게 벌리고(欠) 마신다는 데서 ‘마실’', [
+    ['飮料水','음료수','마시는 물이나 음료','운동이 끝나고 시원한 {}를 마셨습니다.'],
+    ['飮食','음식','먹고 마시는 것','명절에는 {}을 넉넉히 만듭니다.']]],
+  '食': ['食', 0, 9, '', 'shí', '뚜껑을 덮은 그릇에 밥이 소복이 담긴 모양에서 ‘밥, 먹을’', [
+    ['食口','식구','한집에서 함께 밥을 먹고 사는 사람','강아지도 우리 집 {}입니다.'],
+    ['食品','식품','사람이 먹는 물품','{}을 살 때는 유통 기한을 확인합니다.']]],
+  '雨': ['雨', 0, 8, '', 'yǔ', '하늘의 구름에서 빗방울이 뚝뚝 떨어지는 모양에서 ‘비’', [
+    ['雨天','우천','비가 오는 날씨','{} 때에는 운동회가 다음 주로 미뤄집니다.'],
+    ['雨氣','우기','비가 올 듯한 기운','하늘에 {}가 가득해서 우산을 챙겼습니다.']]],
+  '氣': ['气', 6, 10, '气', 'qì', '쌀(米)로 밥을 지을 때 피어오르는 김(气)에서 ‘기운’', [
+    ['氣分','기분','마음에 생기는 즐겁거나 언짢은 느낌','칭찬을 들어서 {}이 좋습니다.'],
+    ['氣溫','기온','공기의 온도','아침 {}이 뚝 떨어졌습니다.']]],
+  '居': ['尸', 5, 8, '', 'jū', '사람(尸)이 한곳에 오래(古) 머물러 지낸다는 데서 ‘살’', [
+    ['居住','거주','일정한 곳에 머물러 삶','이 마을에는 백 가구가 {}합니다.'],
+    ['居室','거실','가족이 함께 지내는 방','저녁이면 {}에 모여 이야기를 나눕니다.']]],
+  '急': ['心', 5, 9, '', 'jí', '앞사람을 붙잡으려 쫓아가는 조급한 마음(心)에서 ‘급할’', [
+    ['急速','급속','몹시 빠름','봄이 되자 눈이 {}히 녹았습니다.'],
+    ['急急','급급','몹시 급함','숙제를 끝내기에 {}해서 저녁도 서둘러 먹었습니다.']]],
+  '弱': ['弓', 7, 10, '', 'ruò', '장식 깃털이 축 늘어진 활(弓) 두 개를 그려 힘이 없어 보인다는 데서 ‘약할’', [
+    ['弱化','약화','힘이 약해짐','비바람이 점점 {}되었습니다.'],
+    ['弱風','약풍','약하게 부는 바람','선풍기를 {}으로 틀어 두었습니다.']]],
+  '散': ['攴|攵', 8, 12, '', 'sàn', '삼(麻)을 막대로 두드려(攵) 흩어지게 한다는 데서 ‘흩을’', [
+    ['散策','산책','바람을 쐬며 천천히 걷는 일','저녁을 먹고 공원을 {}했습니다.'],
+    ['散散','산산','여지없이 흩어지거나 깨지는 모양','떨어진 유리컵이 {}이 깨졌습니다.']]],
+  '風': ['風', 0, 9, '风', 'fēng', '큰 새의 날갯짓으로 일어난 바람과 그 바람에 움직이는 벌레(虫)를 합해 ‘바람’', [
+    ['寒風','한풍','차가운 바람','골목으로 {}이 쌩쌩 불어왔습니다.'],
+    ['風向','풍향','바람이 불어오는 방향','연을 날리기 전에 {}을 살폈습니다.']]],
+  '霜': ['雨', 9, 17, '', 'shuāng', '작은 빗(雨)방울이 서로(相) 얼어붙은 것이라는 데서 ‘서리’', [
+    ['秋霜','추상','가을의 찬 서리, 엄한 위엄','장군의 {} 같은 목소리에 모두 조용해졌습니다.'],
+    ['風霜','풍상','바람과 서리, 살면서 겪는 고생','저 소나무는 오랜 {}을 이겨 냈습니다.']]],
+  '溫': ['水|氵', 10, 13, '温', 'wēn', '그릇(皿)에 물(氵)을 떠서 갇힌 사람(囚)에게도 건네는 따뜻한 마음에서 ‘따뜻할’', [
+    ['溫度','온도','덥고 찬 정도','목욕물 {}를 손으로 확인했습니다.'],
+    ['溫熱','온열','따스한 열','{} 찜질 팩으로 언 손을 녹였습니다.']]],
+  '熱': ['火|灬', 11, 15, '热', 'rè', '흙더미 위에서 불(灬)이 활활 타오르는 모양에서 ‘더울’', [
+    ['熱氣','열기','뜨거운 기운','체육관은 응원하는 {}로 가득했습니다.'],
+    ['熱心','열심','어떤 일에 정성을 다함','줄넘기 대회를 위해 {}히 연습했습니다.']]],
+  '文': ['文', 0, 4, '', 'wén', '획이 이리저리 엇갈려 무늬를 이룬 모양에서 ‘글월’', [
+    ['文書','문서','필요한 내용을 글로 적은 종이','회의 내용을 {}로 정리했습니다.'],
+    ['文化','문화','사람들이 함께 이루어 온 생활 방식과 성과','다른 나라의 {}를 체험했습니다.']]],
+  '字': ['子', 3, 6, '', 'zì', '집(宀) 안에서 태어난 아이(子)에게 따로 이름을 지어 붙이던 데서 ‘글자’', [
+    ['十字','십자','十 모양의 글자나 표시','네거리는 {} 모양으로 길이 나 있습니다.'],
+    ['文字','문자','말을 눈으로 볼 수 있게 적은 글자','세종대왕은 백성을 위해 새 {}를 만드셨습니다.']]],
+  '運': ['辵|辶', 9, 13, '运', 'yùn', '군사(軍)들이 움직일(辶) 때 수레로 짐을 실어 옮긴다는 데서 ‘옮길’', [
+    ['運行','운행','차 같은 것이 정해진 길을 다님','눈이 많이 와서 버스 {}이 늦어졌습니다.'],
+    ['運身','운신','몸을 움직임','감기에 걸려 {}하기가 힘들었습니다.']]],
+  '平': ['干', 2, 5, '', 'píng', '방패(干)를 반으로 나눈(八) 면이 고르다는 데서 ‘평평할’', [
+    ['平和','평화','다툼 없이 평온하고 화목함','온 세상에 {}가 깃들기를 바랍니다.'],
+    ['平生','평생','살아 있는 동안','할머니는 {} 꽃을 가꾸며 사셨습니다.']]],
+  '和': ['口', 5, 8, '', 'hé', '벼(禾)를 나누어 함께 입(口)으로 먹으니 사이가 좋다는 데서 ‘화목할’', [
+    ['和答','화답','노래나 시에 응하여 대답함','새들이 {}하듯 지저귀었습니다.'],
+    ['和親','화친','나라와 나라가 사이좋게 지냄','두 나라는 {}을 맺고 싸움을 멈췄습니다.']]],
+  '言': ['言', 0, 7, '', 'yán', '머리(亠)로 두 번(二) 생각한 뒤 입(口)으로 말한다는 데서 ‘말씀’', [
+    ['言行','언행','말과 행동','반장은 늘 {}이 바릅니다.'],
+    ['名言','명언','이치에 맞는 훌륭한 말','책상 앞에 좋아하는 {}을 붙여 두었습니다.']]],
+  '行': ['行', 0, 6, '', 'xíng, háng', '사람이 오가는 네거리 모양에서 ‘다닐’, 집안의 줄(차례)을 뜻할 때는 ‘항렬 항’', [
+    ['行動','행동','몸을 움직여 어떤 일을 함','말보다 {}으로 보여 주자.'],
+    ['行列','항렬','집안 친척 사이의 세대 차례','사촌 형과 나는 같은 {}입니다.']]],
+  '孝': ['子', 4, 7, '', 'xiào', '늙은이(耂)를 아들(子)이 업고 받드는 모습에서 ‘효도’', [
+    ['孝心','효심','부모를 정성껏 섬기는 마음','{}이 깊은 형은 매일 할머니께 전화를 드립니다.'],
+    ['孝子','효자','부모를 잘 섬기는 아들','할아버지는 동네에서 소문난 {}셨습니다.']]],
+  '有': ['月', 2, 6, '', 'yǒu', '손(𠂇)에 고기(月)를 쥐고 있다는 데서 ‘있을’', [
+    ['有名','유명','이름이 널리 알려짐','이 빵집은 단팥빵으로 {}합니다.'],
+    ['有利','유리','이로움이 있음','바람을 등지고 달리면 {}합니다.']]],
+  '無': ['火|灬', 8, 12, '无', 'wú', '장작을 쌓고 그 밑에 불(灬)을 지피면 다 타서 없어진다는 데서 ‘없을’', [
+    ['無料','무료','값을 내지 않음, 공짜','오늘은 박물관 입장이 {}입니다.'],
+    ['無理','무리','힘에 넘치는 일을 억지로 함','다친 다리로 뛰는 것은 {}입니다.']]],
+  '紙': ['糸', 4, 10, '纸', 'zhǐ', '실(糸)처럼 가는 나무 섬유가 뿌리(氏)처럼 엉켜 만들어진 것에서 ‘종이’', [
+    ['紙筆','지필','종이와 붓','옛 선비들은 {}을 아주 소중히 다뤘습니다.'],
+    ['用紙','용지','어떤 일에 쓰는 종이','시험 {}에 이름부터 적었습니다.']]],
+  '筆': ['竹', 6, 12, '笔', 'bǐ', '대나무(竹)로 붓(聿)을 만들어 글씨를 쓴다는 데서 ‘붓’', [
+    ['名筆','명필','아주 잘 쓴 글씨, 글씨를 잘 쓰는 사람','우리 반 {}은 짝꿍입니다.'],
+    ['筆記','필기','글씨로 받아 적음','선생님 말씀을 공책에 {}했습니다.']]],
+  '血': ['血', 0, 6, '', 'xuè', '제사 그릇(皿)에 담긴 핏방울(丿)을 그려 ‘피’', [
+    ['血氣','혈기','힘차게 솟는 기운','젊은 선수들은 {}가 넘쳤습니다.'],
+    ['血肉','혈육','피와 살, 부모·자식·형제 같은 가족','멀리 떨어져 살아도 우리는 {}입니다.']]],
+  '肉': ['肉', 0, 6, '', 'ròu', '고깃덩어리에 결과 기름이 있는 모양에서 ‘고기’', [
+    ['肉食','육식','고기를 먹음','사자는 {}을 하는 동물입니다.'],
+    ['肉身','육신','사람의 몸','{}이 튼튼해야 마음도 씩씩해집니다.']]],
+  '正': ['止', 1, 5, '', 'zhèng', '목표(一)를 향해 곧게 가서 멈춘다(止)는 데서 ‘바를’', [
+    ['正答','정답','맞는 답','퀴즈의 {}을 가장 먼저 외쳤습니다.'],
+    ['正品','정품','진짜이거나 온전한 물품','{}인지 꼭 확인하고 샀습니다.']]],
+  '品': ['口', 6, 9, '', 'pǐn', '여러 사람이 입(口)을 모아 물건의 등급을 매긴다는 데서 ‘물건’', [
+    ['品種','품종','물건이나 작물의 종류','이 사과는 새로 개발된 {}입니다.'],
+    ['品行','품행','성품과 행실','{}이 바른 아이는 누구에게나 칭찬받습니다.']]],
+  '市': ['巾', 2, 5, '', 'shì', '머리(亠)에 수건(巾)을 두르고 사람들이 모여드는 곳이라는 데서 ‘시장’', [
+    ['市內','시내','도시의 안','주말에 {}로 영화를 보러 갔습니다.'],
+    ['市場','시장','물건을 사고파는 곳','{}에서 싱싱한 생선을 샀습니다.']]],
+  '斗': ['斗', 0, 4, '', 'dǒu', '곡식을 퍼 담던 자루 달린 국자 모양에서 ‘말(곡식을 되는 그릇)’', [
+    ['斗量','두량','곡식을 말로 되어 헤아림','가을걷이한 쌀을 {}했습니다.'],
+    ['北斗七星','북두칠성','북쪽 하늘의 국자 모양 일곱 별','캠핑장 밤하늘에서 {}을 찾았습니다.']]],
+  '主': ['丶', 4, 5, '', 'zhǔ', '등잔 받침 위에서 불꽃이 타오르는 모양, 집 안을 밝히는 사람이라는 데서 ‘주인’', [
+    ['主人','주인','물건이나 집을 가진 사람','잃어버린 지갑의 {}을 찾아 주었습니다.'],
+    ['主張','주장','자기 생각을 굳게 내세움','토론에서 내 {}을 또박또박 말했습니다.']]],
+  '世': ['一', 4, 5, '', 'shì', '열 십(十) 셋을 이어 붙여 30년, 곧 한 세대를 나타낸 데서 ‘인간, 세상’', [
+    ['世上','세상','사람이 살아가는 사회','{}에서 가장 맛있는 건 엄마 김밥입니다.'],
+    ['世代','세대','비슷한 나이의 사람들, 여러 대','다음 {}를 위해 숲을 지켜야 합니다.']]],
+  '王': ['王', 0, 4, '', 'wáng', '큰 도끼 모양을 본떠 백성을 다스리는 힘을 가진 사람이라는 데서 ‘임금’', [
+    ['王國','왕국','임금이 다스리는 나라','동화 속 {}에는 용감한 공주가 살았습니다.'],
+    ['王室','왕실','임금의 집안','박물관에서 옛 {}의 왕관을 보았습니다.']]],
+  '國': ['囗', 8, 11, '国', 'guó', '창(戈)을 든 군사가 성벽(囗) 안의 땅(一)을 지키는 모습에서 ‘나라’', [
+    ['國運','국운','나라의 운수','{}이 걸린 큰 경기였습니다.'],
+    ['國土','국토','나라의 땅','아름다운 {}를 깨끗하게 가꿉시다.']]],
+  '立': ['立', 0, 5, '', 'lì', '사람이 팔다리를 벌리고 땅 위에 서 있는 모습에서 ‘설’', [
+    ['立法','입법','법을 만듦','국회는 {}을 하는 기관입니다.'],
+    ['立身','입신','세상에 나가 이름을 떨침','그는 노력 끝에 {}해 고향을 빛냈습니다.']]],
+  '來': ['人', 6, 8, '来', 'lái', '원래 보리 이삭 모양이었는데 뜻이 바뀌어 ‘올’', [
+    ['來日','내일','오늘의 바로 다음 날','{}은 소풍 가는 날입니다.'],
+    ['元來','원래','본디, 처음부터','이 강은 {} 물이 맑았습니다.']]],
+  '登': ['癶', 7, 12, '', 'dēng', '두 발(癶)로 제기(豆)처럼 납작한 계단을 밟고 올라간다는 데서 ‘오를’', [
+    ['登校','등교','학교에 감','눈이 와서 {}길이 미끄러웠습니다.'],
+    ['登用','등용','인재를 뽑아 씀','임금은 재주 있는 젊은이를 {}했습니다.']]],
+  '代': ['人|亻', 3, 5, '', 'dài', '사람(亻)이 할 일을 줄 달린 화살인 주살(弋)이 대신한다는 데서 ‘대신할’', [
+    ['代表','대표','전체를 대신하여 나섬','우리 반 {}로 글짓기 대회에 나갔습니다.'],
+    ['代身','대신','남의 일을 맡아 함','아픈 친구 {} 당번을 했습니다.']]],
+  '音': ['音', 0, 9, '', 'yīn', '입 안에서 혀를 움직여 내는 소리를 나타내어 ‘소리’', [
+    ['音聲','음성','사람의 목에서 나오는 소리','전화기 너머로 할머니 {}이 들렸습니다.'],
+    ['和音','화음','여러 소리가 듣기 좋게 어울림','합창단이 아름다운 {}을 냈습니다.']]],
+  '夕': ['夕', 0, 3, '', 'xī', '초승달이 구름에 반쯤 가린 모양에서 ‘저녁’', [
+    ['夕陽','석양','저녁 해, 저녁 햇빛','바다를 붉게 물들인 {}이 멋졌습니다.'],
+    ['秋夕','추석','음력 8월 15일, 한가위','{}에 온 가족이 모여 송편을 빚었습니다.']]],
+  '寒': ['宀', 9, 12, '', 'hán', '집(宀) 안에 짚을 깔고 몸을 웅크린 사람과 바닥의 얼음(冫)에서 ‘찰’', [
+    ['寒氣','한기','추운 기운','창문 틈으로 {}가 스며들었습니다.'],
+    ['寒冷','한랭','매우 춥고 차가움','{}한 날씨가 일주일째 이어집니다.']]],
+  '冷': ['冫', 5, 7, '', 'lěng', '얼음(冫)처럼 차가운 명령(令)이라는 데서 ‘찰’', [
+    ['冷氣','냉기','찬 기운','냉동실 문을 열자 {}가 훅 나왔습니다.'],
+    ['冷水','냉수','차가운 물','땀을 흘린 뒤 {} 한 컵을 마셨습니다.']]],
+  '氷': ['水', 1, 5, '冰', 'bīng', '물(水)이 한 덩어리(丶)로 꽁꽁 얼어붙었다는 데서 ‘얼음’', [
+    ['氷山','빙산','바다에 떠 있는 큰 얼음덩어리','남극 바다에서 거대한 {}을 보았습니다.'],
+    ['氷河','빙하','천천히 흘러내리는 큰 얼음 덩어리','{}가 녹으면 바닷물이 높아집니다.']]],
+  '車': ['車', 0, 7, '车', 'chē', '바퀴 달린 수레를 위에서 내려다본 모양에서 ‘수레’', [
+    ['車道','차도','차만 다니도록 정한 길','공은 {}로 굴러가면 안 돼요.'],
+    ['自動車','자동차','엔진의 힘으로 달리는 차','아빠가 {}로 학교에 데려다주셨습니다.']]],
+  '住': ['人|亻', 5, 7, '', 'zhù', '사람(亻)이 주인(主)이 되어 머무는 곳이라는 데서 ‘살’', [
+    ['住所','주소','사는 곳을 나타낸 이름','편지 봉투에 {}를 정확히 적었습니다.'],
+    ['居住','거주','일정한 곳에 머물러 삶','이 아파트에는 많은 가족이 {}합니다.']]],
+  '敎': ['攴|攵', 7, 11, '教', 'jiào', '어른(耂)이 아이(子)에게 회초리(攵)를 들고 가르친다는 데서 ‘가르칠’', [
+    ['敎育','교육','지식을 가르치고 사람됨을 기름','학교는 {}을 하는 곳입니다.'],
+    ['敎材','교재','가르치고 배우는 데 쓰는 재료','새 영어 {}로 공부를 시작했습니다.']]],
+  '習': ['羽', 5, 11, '习', 'xí', '어린 새가 흰(白) 깃(羽)을 퍼덕이며 나는 법을 거듭 연습한다는 데서 ‘익힐’', [
+    ['學習','학습','배워서 익힘','오늘은 과학관으로 체험 {}을 갑니다.'],
+    ['習作','습작','연습 삼아 지은 작품','동시 {}을 공책 한 권에 모았습니다.']]],
+  '衣': ['衣', 0, 6, '', 'yī', '옷깃과 옷고름이 있는 저고리 모양에서 ‘옷’', [
+    ['衣食住','의식주','옷과 음식과 집','{}는 사람이 사는 데 꼭 필요합니다.'],
+    ['白衣','백의','흰옷','우리 조상은 흰옷을 즐겨 입어 {}민족이라 불렸습니다.']]],
+  '雪': ['雨', 3, 11, '', 'xuě', '비(雨)처럼 하늘에서 내려 빗자루(彐)로 쓸어 낼 수 있는 것이라는 데서 ‘눈’', [
+    ['雪景','설경','눈이 쌓인 경치','창밖의 하얀 {}이 그림 같았습니다.'],
+    ['雪山','설산','눈이 쌓인 산','멀리 보이는 {} 꼭대기가 반짝였습니다.']]],
+  '先': ['儿', 4, 6, '', 'xiān', '발(止)이 사람(儿)보다 앞서 나간 모습에서 ‘먼저’', [
+    ['先山','선산','조상의 무덤이 있는 곳','추석에 {}에 성묘를 다녀왔습니다.'],
+    ['先進','선진','발전의 단계가 앞섬','우리나라는 인터넷 기술이 {}된 나라입니다.']]],
+};
+
+// 3단계② 한자: [부수(키|변형), 총획, 간체, 병음]
+const BK2 = {
+  '凡':['几',3,'','fán'],'事':['亅',8,'','shì'],'美':['羊',9,'','měi'],'萬':['艸|艹',13,'万','wàn'],'道':['辵|辶',13,'','dào'],
+  '路':['足',13,'','lù'],'村':['木',7,'','cūn'],'面':['面',9,'','miàn'],'晝':['日',11,'昼','zhòu'],'夜':['夕',8,'','yè'],
+  '野':['里',11,'','yě'],'歌':['欠',14,'','gē'],'當':['田',13,'当','dāng'],'場':['土',12,'场','chǎng'],'合':['口',6,'','hé'],
+  '同':['口',6,'','tóng'],'強':['弓',11,'强','qiáng'],'幸':['干',8,'','xìng'],'安':['宀',6,'','ān'],'福':['示',14,'','fú'],
+  '服':['月',8,'','fú'],'角':['角',7,'','jiǎo'],'形':['彡',7,'','xíng'],'動':['力',11,'动','dòng'],'淸':['水|氵',11,'清','qīng'],
+  '午':['十',4,'','wǔ'],'庭':['广',10,'','tíng'],'離':['隹',19,'离','lí'],'相':['目',9,'','xiāng'],'助':['力',7,'','zhù'],
+  '姉':['女',8,'姊','zǐ'],'妹':['女',8,'','mèi'],'未':['木',5,'','wèi'],'直':['目',8,'','zhí'],'億':['人|亻',15,'亿','yì'],
+  '加':['力',5,'','jiā'],'洞':['水|氵',9,'','dòng'],'里':['里',7,'','lǐ'],'邑':['邑',7,'','yì'],'光':['儿',6,'','guāng'],
+  '危':['卩',6,'','wēi'],'競':['立',20,'竞','jìng'],'走':['走',7,'','zǒu'],'勝':['力',12,'胜','shèng'],'敗':['攴|攵',11,'败','bài'],
+  '洋':['水|氵',9,'','yáng'],'共':['八',6,'','gòng'],'朝':['月',12,'','cháo, zhāo'],'技':['手|扌',7,'','jì'],'史':['口',5,'','shǐ'],
+  '別':['刀|刂',7,'别','bié'],'原':['厂',10,'','yuán'],'料':['斗',10,'','liào'],'植':['木',12,'','zhí'],'投':['手|扌',7,'','tóu'],
+  '退':['辵|辶',10,'','tuì'],'協':['十',8,'协','xié'],'打':['手|扌',5,'','dǎ'],'末':['木',5,'','mò'],'師':['巾',10,'师','shī'],
+};
+
+// 부수 이름
+const RADN = {
+  '口':'입 구','人':'사람 인','竹':'대 죽','水':'물 수','用':'쓸 용','凵':'위 터진 입 구','入':'들 입','曰':'가로 왈','宀':'집 면',
+  '食':'밥 식','雨':'비 우','气':'기운 기','尸':'주검 시','心':'마음 심','弓':'활 궁','攴':'칠 복','風':'바람 풍','火':'불 화',
+  '文':'글월 문','子':'아들 자','辵':'쉬엄쉬엄 갈 착','干':'방패 간','言':'말씀 언','行':'다닐 행','月':'달 월','糸':'실 사',
+  '血':'피 혈','肉':'고기 육','止':'그칠 지','巾':'수건 건','斗':'말 두','丶':'점 주','一':'한 일','王':'임금 왕(구슬 옥)',
+  '囗':'에운담 위(큰 입 구)','立':'설 립','癶':'필발머리(걸을 발)','音':'소리 음','夕':'저녁 석','冫':'얼음 빙','車':'수레 거',
+  '羽':'깃 우','衣':'옷 의','儿':'어진사람 인','几':'안석 궤','亅':'갈고리 궐','羊':'양 양','艸':'풀 초','足':'발 족','木':'나무 목',
+  '面':'낯 면','日':'날 일','里':'마을 리','欠':'하품 흠','田':'밭 전','土':'흙 토','示':'보일 시','角':'뿔 각','彡':'터럭 삼',
+  '力':'힘 력','十':'열 십','广':'엄 호','隹':'새 추','目':'눈 목','女':'여자 녀','邑':'고을 읍','卩':'병부 절','走':'달릴 주',
+  '八':'여덟 팔','手':'손 수','刀':'칼 도','厂':'언덕 엄',
+};
+
+// 앱에 없는 한자의 훈음 (뜻 풀이 · 음이 같은 한자 문제용)
+const EXTRA = {
+  '高':['높을','고'],'告':['고할','고'],'苦':['쓸','고'],'金':['쇠','금'],'門':['문','문'],'聞':['들을','문'],'間':['사이','간'],
+  '明':['밝을','명'],'目':['눈','목'],'右':['오른','우'],'友':['벗','우'],'牛':['소','우'],'育':['기를','육'],'六':['여섯','육'],
+  '地':['땅','지'],'知':['알','지'],'花':['꽃','화'],'火':['불','화'],'話':['말씀','화'],'畫':['그림','화'],'示':['보일','시'],
+  '時':['때','시'],'始':['비로소','시'],'大':['큰','대'],'對':['대할','대'],'注':['부을','주'],'石':['돌','석'],'席':['자리','석'],
+  '巨':['클','거'],'去':['갈','거'],'學':['배울','학'],'木':['나무','목'],'方':['모','방'],'日':['날','일'],'題':['제목','제'],
+  '利':['이로울','리'],'口':['입','구'],'九':['아홉','구'],'堂':['집','당'],'讀':['읽을','독'],'天':['하늘','천'],'千':['일천','천'],
+  '分':['나눌','분'],'速':['빠를','속'],'化':['될','화'],'策':['꾀','책'],'向':['향할','향'],'秋':['가을','추'],'度':['법도','도'],
+  '心':['마음','심'],'十':['열','십'],'身':['몸','신'],'生':['날','생'],'親':['친할','친'],'名':['이름','명'],'列':['벌일','렬'],
+  '子':['아들','자'],'理':['다스릴','리'],'記':['기록할','기'],'種':['씨','종'],'內':['안','내'],'北':['북녘','북'],'七':['일곱','칠'],
+  '星':['별','성'],'人':['사람','인'],'張':['베풀','장'],'上':['윗','상'],'土':['흙','토'],'法':['법','법'],'元':['으뜸','원'],
+  '校':['학교','교'],'表':['겉','표'],'聲':['소리','성'],'陽':['볕','양'],'水':['물','수'],'山':['메','산'],'河':['물','하'],
+  '自':['스스로','자'],'所':['바','소'],'材':['재목','재'],'作':['지을','작'],'白':['흰','백'],'景':['볕','경'],'進':['나아갈','진'],
+  '東':['동녘','동'],'西':['서녘','서'],'馬':['말','마'],'耳':['귀','이'],'鳥':['새','조'],'足':['발','족'],'之':['갈','지'],
+  '眼':['눈','안'],'下':['아래','하'],'一':['한','일'],'中':['가운데','중'],'小':['작을','소'],'八':['여덟','팔'],'三':['석','삼'],
+  '月':['달','월'],'前':['앞','전'],'後':['뒤','후'],'死':['죽을','사'],'田':['밭','전'],'安':['편안할','안'],'力':['힘','력'],
+  '料':['헤아릴','료'],'量':['헤아릴','량'],'場':['마당','장'],'動':['움직일','동'],'道':['길','도'],'夫':['지아비','부'],'長':['긴','장'],'老':['늙을','로'],
+  '全':['온전','전'],'卒':['마칠','졸'],'半':['반','반'],'雲':['구름','운'],'雷':['우레','뢰'],'電':['번개','전'],'百':['일백','백'],
+  '休':['쉴','휴'],'犬':['개','견'],'冬':['겨울','동'],'春':['봄','춘'],'夏':['여름','하'],'江':['강','강'],
+};
+
+// 사자성어 (교재의 만화·단원평가에 나온 것)
+const IDIOMS = [
+  { w: '一字千金', r: '일자천금', m: '한 글자가 천금만큼 값지다는 뜻으로, 아주 훌륭한 글이나 글씨', blanks: ['字'] },
+  { w: '眼下無人', r: '안하무인', m: '눈 아래에 사람이 없다는 뜻으로, 잘난 척하며 남을 업신여김', blanks: ['無'] },
+  { w: '有口無言', r: '유구무언', m: '입은 있어도 할 말이 없다는 뜻으로, 잘못이 있어 변명하지 못함', blanks: ['有', '無', '言'] },
+  { w: '雪上加霜', r: '설상가상', m: '눈 위에 서리까지 내린다는 뜻으로, 어려운 일이 연달아 겹침', blanks: ['雪', '霜', '加'] },
+  { w: '馬耳東風', r: '마이동풍', m: '말의 귀에 봄바람이 스쳐 가듯, 남의 말을 귀담아듣지 않음', blanks: ['風'] },
+  { w: '東西古今', r: '동서고금', m: '동양과 서양, 옛날과 지금. 곧 언제 어디서나', blanks: ['古', '今'] },
+  { w: '東問西答', r: '동문서답', m: '동쪽을 묻는데 서쪽을 답한다는 뜻으로, 물음과 상관없는 엉뚱한 대답', blanks: ['問', '答'] },
+  { w: '鳥足之血', r: '조족지혈', m: '새 발의 피라는 뜻으로, 아주 적은 양', blanks: ['血'] },
+];
+
+// 뜻이 상대되는 / 비슷한 글자로 된 한자어 (교재 단원평가 유형)
+const OPP = ['古今', '問答', '出入', '有無', '言行', '冷溫', '大小', '生死', '前後', '強弱', '晝夜', '勝敗', '朝夕', '天地', '上下'];
+const SIM = ['居住', '寒冷', '和平', '道路', '衣服', '洞里', '共同', '協合'];
+const NEUTRAL = ['弱風', '雨氣', '正答', '孝行', '正品', '登山', '代身', '先生', '氷水', '散文', '市場', '主人', '國土', '王國', '品行', '有名', '食口', '風向'];
+
+// 과(課) 구성: 3단계①은 교재 1~5과, 3단계②는 12글자씩 6~10과
+const LESSONS = [
+  { n: 1, title: '훈장님의 외출', idiom: '一字千金',
+    story: '육칠이가 타임머신 단추를 잘못 눌러 {古今}을 훌쩍 건너뛰고 말았어요. 눈을 떠 보니 옛날 {書堂} 마당이었지요. 훈장님이 외출하신 사이, 아이들은 서로 {問答} 놀이를 하고 있었어요. "{書室}에 {出入}할 때는 꼭 신발을 벗어야 해!" 한 아이가 문 앞에서 알려 주었어요. 육칠이는 배운 한자를 {活用}해서 문제를 척척 맞혔어요. 아이들은 상으로 맛있는 {飮食}을 나눠 주었고, 육칠이는 서당 {食口}가 된 것 같아 무척 기뻤답니다.' },
+  { n: 2, title: '휘몰아치는 폭풍우', idiom: '眼下無人',
+    story: '서당에서 돌아오는 길, 하늘에 {雨氣}가 잔뜩 끼어 있었어요. 갑자기 {氣溫}이 뚝 떨어지더니 {寒風}이 몰아쳤지요. 육칠이는 {急急}히 뛰었지만 우산이 바람에 {散散}이 부서지고 말았어요. 그때 불빛이 새어 나오는 작은 집이 보였어요. 할머니가 {居室}로 들어오라며 {溫熱} 찻물을 건네주셨어요. "저 마당의 소나무는 백 년 동안 온갖 {風霜}을 이겨 냈단다." 비가 그치고 {弱風}이 살랑일 무렵, 육칠이는 감사 편지를 한 {文字} 한 {文字} 정성껏 적었답니다.' },
+  { n: 3, title: '方口八三月(방구팔삼월)', idiom: '有口無言',
+    story: '장에 다녀오신 훈장님이 쪽지 한 장을 내미셨어요. 쪽지에는 \'方口八三月\' 다섯 글자만 적혀 있었지요. "이게 무슨 뜻일까?" 아이들은 머리를 맞댔지만 모두 {有口無言}이었어요. 육칠이가 {紙筆}을 꺼내며 말했어요. "훈장님께서 {言行}이 같아야 한다고 하셨으니, 저희가 꼭 풀어 볼게요!" 서당에는 다시 {平和}로운 글 읽는 소리가 퍼졌어요. 훈장님은 {孝心} 깊고 씩씩한 아이들을 보며 미소 지으셨지요. "{運}이 좋으면 오늘 안에 답을 찾을지도 모르겠구나."' },
+  { n: 4, title: '市中小斗用(시중소두용)', idiom: '雪上加霜',
+    story: '육칠이는 붓에 먹을 듬뿍 찍어 다섯 글자 한가운데에 세로줄을 하나씩 그었어요. 그러자 方은 市, 口는 中, 八은 小, 三은 斗, 月은 用이 되었지요! \'{市場}에서 작은 말을 썼다\'는 뜻이었어요. 알고 보니 쌀가게 {主人}이 쌀을 살 때는 큰 말을, 팔 때는 작은 말을 써서 {世上} 사람들을 속였던 거예요. 훈장님은 "{正品}처럼 거짓 없는 사람이 {王國}을 빛낸단다."라며 육칠이를 칭찬하셨어요. "{來日}부터 반 {代表}가 되어 공부를 이끌어 보렴!" 육칠이는 {登校}길이 더 즐거워졌답니다.' },
+  { n: 5, title: '별의 눈동자', idiom: '馬耳東風',
+    story: '{寒冷}한 겨울 저녁, 육칠이는 {雪山} 아래 작은 마을로 견학을 갔어요. 길에는 {自動車}도 다니지 못할 만큼 눈이 쌓였고, 하얀 {雪景}이 그림 같았지요. 마을 회관에 들어서자 친구들이 {和音}을 맞춰 노래하고 있었어요. 선생님은 {冷水} 대신 따뜻한 차를 건네며 말씀하셨어요. "{氷山}처럼 커다란 꿈도 작은 {學習}에서 시작된단다. {先進} 기술도 처음엔 누군가의 호기심이었지." 육칠이는 별처럼 반짝이는 눈으로 고개를 끄덕였어요. 따뜻한 {衣食住}를 나눠 준 마을 사람들 덕분에 그날 밤은 하나도 춥지 않았답니다.' },
+];
+for (let n = 6; n <= 10; n++) LESSONS.push({ n, title: '', idiom: '', story: '' });
+LESSONS.forEach(L => {
+  const stage = L.n <= 5 ? 1 : 2, start = ((L.n - 1) % 5) * 12 + 1;
+  L.stage = stage;
+  L.chars = CHARS.filter(o => o.stage === stage && o.no >= start && o.no < start + 12).map(o => o.c);
+  L.range = `${start}~${start + 11}번`;
+  if (!L.title) L.title = L.chars.slice(0, 4).join('') + '…';
+  L.chars.forEach(c => { CMAP[c].lesson = L.n; });
+});
+
+// 글자 정보 도우미
+const radOf = c => { const d = BK[c] || BK2[c]; if (!d) return null; const [k, v] = d[0].split('|'); return { key: k, show: v ? `${v}(${k})` : k, name: RADN[k] || '' }; };
+const totalOf = c => { const d = BK[c] || BK2[c]; return d ? (BK[c] ? d[2] : d[1]) : 0; };
+const simpOf = c => { const d = BK[c] || BK2[c]; return d ? (BK[c] ? d[3] : d[2]) : ''; };
+const pinOf = c => { const d = BK[c] || BK2[c]; return d ? (BK[c] ? d[4] : d[3]) : ''; };
+const etymOf = c => BK[c] ? BK[c][5] : '';
+const isSelfRad = c => { const r = radOf(c); return r && r.key === c; };
+const eumOf = c => { const o = CMAP[c]; const s = o ? o.e : (EXTRA[c] ? EXTRA[c][1] : ''); return s.split(/[,(]/)[0].trim(); };
+const ghun = c => CMAP[c] ? hun(CMAP[c]) : (EXTRA[c] ? EXTRA[c].join(' ') : c);
+
+// ═══════════════════════════════════════════════════════════
 // 한자어 데이터: [한자어, 독음, 뜻, 예문({}= 한자어 자리)]
 // ═══════════════════════════════════════════════════════════
 const WORD_RAW = [
@@ -648,6 +1051,7 @@ const WORD_RAW = [
   ['形相','형상','사물의 생긴 모양','하늘의 구름이 토끼 {}을 하고 있다.'],
   ['凡事','범사','모든 일','{}에 감사하는 마음을 갖자.'],
   ['萬福','만복','온갖 복','새해에는 {}이 깃들기를 바랍니다.'],
+  ['書室','서실','책을 두고 글을 읽는 방','할아버지 {}에는 오래된 책이 가득합니다.'],
   ['路面','노면','길의 겉면','비가 와서 {}이 미끄럽다.'],
   // ② 31~60번 한자로만 된 한자어
   ['投打','투타','공 던지기와 공 치기','야구에서는 {}가 모두 좋아야 이긴다.'],
@@ -655,11 +1059,16 @@ const WORD_RAW = [
   ['史料','사료','역사를 연구하는 데 쓰는 자료','박물관에서 조선 시대의 {}를 보았다.'],
   ['敗退','패퇴','싸움에 져서 물러남','적군은 크게 져서 {}하였다.'],
 ];
-const WORDS = WORD_RAW
-  .map(([w, r, m, s]) => ({ w, r, m, s, chars: [...w], groups: [...new Set([...w].map(c => CMAP[c] && CMAP[c].grp))] }))
-  .filter(o => o.chars.every(c => CMAP[c]));
-const WMAP = Object.fromEntries(WORDS.map(o => [o.w, o]));
-const wordsWith = c => WORDS.filter(o => o.chars.includes(c));
+// 교재 '뜻과 활용' 한자어를 합쳐요. 모두 앱 한자로 된 말은 섬 퀴즈에도, 그 밖의 말은 과별 학습에 쓰여요.
+const mkW = ([w, r, m, s], main) => ({ w, r, m, s, main, chars: [...w], groups: [...new Set([...w].filter(c => CMAP[c]).map(c => CMAP[c].grp))] });
+const ALLW = WORD_RAW.map(a => mkW(a, null));
+Object.entries(BK).forEach(([c, d]) => d[6].forEach(b => {
+  const ex = ALLW.find(o => o.w === b[0]);
+  if (ex) { if (!ex.main) ex.main = c; } else ALLW.push(mkW(b, c));
+}));
+const WORDS = ALLW.filter(o => o.chars.every(c => CMAP[c]));
+const WMAP = Object.fromEntries(ALLW.map(o => [o.w, o]));
+const wordsWith = c => ALLW.filter(o => o.chars.includes(c)).sort((a, b) => b.chars.every(x => CMAP[x]) - a.chars.every(x => CMAP[x]));
 
 // ═══════════════════════════════════════════════════════════
 // 유틸
@@ -825,7 +1234,7 @@ function wrongEntries() {
 function showTab(name) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   ['study', 'quiz', 'dex', 'wrong'].forEach(t => $('#tab-' + t).classList.toggle('hidden', t !== name));
-  if (name === 'study') renderStudy();
+  if (name === 'study') setStudyMode(studyMode);
   if (name === 'wrong') renderWrong();
   if (name === 'quiz') renderIslands();
   if (name === 'dex') renderDex();
@@ -864,7 +1273,7 @@ let sheetWriter = null;
 function openSheet(c) {
   const o = CMAP[c];
   const token = ++sheetToken;
-  const rel = wordsWith(c).slice(0, 8);
+  const rel = wordsWith(c).filter(w => !(BK[c] && BK[c][6].some(x => x[0] === w.w))).slice(0, 8);
   $('#sheetCard').innerHTML = `
     <button class="sheet-close" id="sheetClose" aria-label="닫기">×</button>
     <span class="badge">3단계 ${o.stage === 1 ? '①' : '②'} · ${o.no}번</span>
@@ -877,14 +1286,16 @@ function openSheet(c) {
       <button class="btn primary small" id="sbTrace">✏️ 따라 쓰기</button>
     </div>
     <div class="msg" id="sheetMsg"></div>
-    ${rel.length ? `<div class="rel"><h4>이 한자가 들어간 한자어</h4><div class="words">${rel.map(w => `
+    ${sheetInfoHtml(c)}
+    ${sheetBookHtml(c)}
+    ${rel.length ? `<div class="rel"><h4>${BK[c] ? '더 알아보기 · 다른 한자어' : '이 한자가 들어간 한자어'}</h4><div class="words">${rel.map(w => `
       <button class="word-chip" data-w="${w.w}"><span class="w hz">${w.w}</span><span class="r">${w.r}</span><span class="m">${esc(w.m)}</span></button>`).join('')}</div></div>` : ''}
   `;
   $('#sheet').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   $('#sheetClose').onclick = closeSheet;
   $('#sbSpeak').onclick = () => speakChar(c);
-  $('#sheetCard').querySelectorAll('.word-chip').forEach(b => b.onclick = () => speakWord(b.dataset.w));
+  $('#sheetCard').querySelectorAll('.word-chip, .bw-h').forEach(b => b.onclick = () => speakWord(b.dataset.w));
 
   const size = Math.min(240, window.innerWidth - 100);
   makeWriter($('#sheetWriter'), c, size, {}, () => token === sheetToken).then(res => {
@@ -938,6 +1349,13 @@ const TYPES = [
   { id: 'read', kind: 'w', name: '문장 속 읽기',  desc: '문장의 古今 → 고금' },
   { id: 'fill', kind: 'w', name: '문장 속 한자',  desc: '문장의 고금 → 古今' },
   { id: 'draw', kind: 'c', name: '획순 쓰기',     desc: '직접 손으로 써 보기' },
+  { id: 'etym', kind: 'c', name: '어원 → 한자',   desc: '글자 이야기로 찾기' },
+  { id: 'rad',  kind: 'c', name: '부수 찾기',     desc: '問의 부수 → 口' },
+  { id: 'same', kind: 'c', name: '음이 같은 한자', desc: '雨 ↔ 右 (우)' },
+  { id: 'match',kind: 'c', name: '어울리는 한자', desc: '文 + ? → 文字' },
+  { id: 'common',kind:'c', name: '공통 한자',     desc: '□書 □字 → 文' },
+  { id: 'pair', kind: 'x', name: '상대·비슷한 뜻', desc: '出入 · 居住' },
+  { id: 'idiom',kind: 'x', name: '사자성어 완성', desc: '有口○言 → 無' },
 ];
 const TMAP = Object.fromEntries(TYPES.map(t => [t.id, t]));
 const setup = { groups: new Set(ALL_GROUPS), types: new Set(TYPES.map(t => t.id)), n: 20 };
@@ -959,13 +1377,19 @@ function poolFor(opts) {
   if (opts.reviewOnly) {
     const keys = new Set(wrongEntries().map(e => e[0]));
     chars = CHARS.filter(o => keys.has('c:' + o.c));
-    words = WORDS.filter(w => keys.has('w:' + w.w));
+    words = ALLW.filter(w => keys.has('w:' + w.w));
   }
   const ct = [...opts.types].filter(t => TMAP[t].kind === 'c');
   const wt = [...opts.types].filter(t => TMAP[t].kind === 'w');
   const pool = [];
-  if (ct.length) chars.forEach(o => pool.push({ type: pick(ct), kind: 'c', key: o.c }));
+  const xt = [...opts.types].filter(t => TMAP[t].kind === 'x');
+  if (ct.length) chars.forEach(o => { const ok = ct.filter(t => applicable(t, o.c)); pool.push({ type: pick(ok.length ? ok : ct.filter(t => ['h2r', 'r2h', 'draw'].includes(t)).concat(['h2r']).slice(0, 1)), kind: 'c', key: o.c }); });
   if (wt.length) words.forEach(w => pool.push({ type: pick(wt), kind: 'w', key: w.w }));
+  if (!opts.reviewOnly && chars.length) {
+    const gc = chars.map(o => o.c);
+    if (xt.includes('pair')) pool.push({ type: 'pair', kind: 'x', key: 'opp', allow: gc }, { type: 'pair', kind: 'x', key: 'sim', allow: gc });
+    if (xt.includes('idiom')) shuffle(IDIOMS.filter(i => i.blanks.some(b => gc.includes(b)))).slice(0, 2).forEach(i => pool.push({ type: 'idiom', kind: 'x', key: i.w, allow: gc }));
+  }
   return shuffle(pool);
 }
 function updateNote() {
@@ -996,11 +1420,12 @@ $('#qStart').addEventListener('click', () => {
 const Q = { queue: [], idx: 0, round: 1, wrongs: [], correct: 0, attempts: 0, answered: false, token: 0, writer: null, hinted: false,
   combo: 0, maxCombo: 0, gameCoins: 0, firstTotal: 0, firstCorrect: 0, island: null };
 
-function startQuiz(questions, island) {
+function startQuiz(questions, island, extra) {
+  extra = extra || {};
   if (!questions.length) return;
   Object.assign(Q, { queue: questions.map(q => ({ ...q })), idx: 0, round: 1, wrongs: [], correct: 0, attempts: 0,
-    combo: 0, maxCombo: 0, gameCoins: 0, firstTotal: questions.length, firstCorrect: 0, island: island || null,
-    mons: lineupFor(questions.length, island), monIdx: 0, hearts: 3, caught: [] });
+    combo: 0, maxCombo: 0, gameCoins: 0, firstTotal: questions.length, firstCorrect: 0, island: island || null, lesson: extra.lesson || null, noSave: !!extra.noSave,
+    mons: lineupFor(questions.length, island), monIdx: 0, hearts: 3, caught: [], catching: false });
   $('#arena').className = 'arena ' + (island ? 'a' + island : 'amix');
   showTab('quiz');
   $('#quizSetup').classList.add('hidden');
@@ -1022,6 +1447,7 @@ function quitQuiz() {
   $('#catch').classList.add('hidden');
   renderIslands();
   updateNote();
+  if (Q.lesson) { curLesson = Q.lesson; Q.lesson = null; showTab('study'); setStudyMode('lesson'); }
 }
 $('#qQuit').addEventListener('click', quitQuiz);
 
@@ -1032,8 +1458,10 @@ function distractChars(o, n) {
 }
 function distractWords(w, n, field) {
   const seen = new Set([w[field]]);
-  const cands = shuffle(WORDS.filter(x => x.w !== w.w))
-    .sort((a, b) => (a.w.length === w.w.length ? 0 : 1) - (b.w.length === w.w.length ? 0 : 1));
+  const les = x => x.main && CMAP[x.main] ? CMAP[x.main].lesson : (CMAP[x.chars[0]] && CMAP[x.chars[0]].lesson);
+  const wl = les(w);
+  const score = x => (x.w.length === w.w.length ? 0 : 2) + (wl && les(x) === wl ? 0 : 1);
+  const cands = shuffle(ALLW.filter(x => x.w !== w.w)).sort((a, b) => score(a) - score(b));
   const out = [];
   for (const x of cands) { if (!seen.has(x[field])) { seen.add(x[field]); out.push(x); } if (out.length >= n) break; }
   return out;
@@ -1077,6 +1505,16 @@ function renderQ() {
   const tname = `<span class="qtype">${TMAP[q.type].name}</span>`;
 
   if (q.type === 'draw') { renderDraw(q, card, tname); return; }
+  q.note = ''; q.fbHtml = '';
+  if (XB[q.type]) {
+    const r = XB[q.type](q);
+    if (!r) { q.type = q.kind === 'x' ? 'pair' : 'h2r'; if (q.kind === 'x') q.key = 'opp'; renderQ(); return; }
+    card.innerHTML = `${tname}${r.body}
+      <div class="choices">${q.choices.map((ch, i) => `<button class="choice${r.hz ? ' hz' : ''}" data-i="${i}">${esc(ch)}</button>`).join('')}</div>
+      <div id="qFb"></div>`;
+    card.querySelectorAll('.choice').forEach(b => b.onclick = () => answerChoice(b));
+    return;
+  }
   buildChoices(q);
 
   let body = '';
@@ -1185,7 +1623,7 @@ function finish(ok, note) {
   Q.answered = true;
   const q = Q.queue[Q.idx];
   Q.attempts++;
-  recordResult(`${q.kind}:${q.key}`, ok);
+  recordResult(q.recKey || `${q.kind}:${q.key}`, ok);
   if (ok) { Q.correct++; sfxOk(); } else { Q.queue.push({ ...q, retry: true }); sfxNg(); }
   $('#qScore').textContent = `✓ ${Q.correct}`;
   const gained = gameReact(ok, q);
@@ -1207,14 +1645,17 @@ function finish(ok, note) {
           </div>
         </div>
       </div>
+      ${q.note || ''}
       ${rel.length ? `<div class="words" style="margin-top:10px">${rel.map(w => `<button class="word-chip" data-w="${w.w}"><span class="w hz">${w.w}</span><span class="r">${w.r}</span><span class="m">${esc(w.m)}</span></button>`).join('')}</div>` : ''}`;
+  } else if (q.kind === 'x') {
+    detail = q.fbHtml || '';
   } else {
     const w = WMAP[q.key];
     detail = `<div class="fb-word">
         <div class="w hz">${w.w}</div>
         <div class="r">${w.r} <button class="speak-btn" id="fbSpeak">🔊</button></div>
         <div class="m">${esc(w.m)}</div>
-        <div class="mini-tiles">${w.chars.map(c => `<button class="mini-tile" data-c="${c}"><div class="c hz">${c}</div><div class="h">${esc(hun(CMAP[c]))}</div></button>`).join('')}</div>
+        <div class="mini-tiles">${w.chars.map(c => `<button class="mini-tile${CMAP[c] ? '' : ' ext'}" data-c="${CMAP[c] ? c : ''}"><div class="c hz">${c}</div><div class="h">${esc(ghun(c))}</div></button>`).join('')}</div>
       </div>
       <div class="sentence">${sentenceHtml(w, 'both')}</div>`;
   }
@@ -1226,7 +1667,7 @@ function finish(ok, note) {
     </div>`;
   $('#qNext').onclick = nextQ;
   $('#qFb').querySelectorAll('.word-chip').forEach(b => b.onclick = () => speakWord(b.dataset.w));
-  $('#qFb').querySelectorAll('.mini-tile').forEach(b => b.onclick = () => openSheet(b.dataset.c));
+  $('#qFb').querySelectorAll('.mini-tile').forEach(b => b.onclick = () => { if (b.dataset.c) openSheet(b.dataset.c); });
 
   if (q.kind === 'c') {
     const o = CMAP[q.key];
@@ -1249,6 +1690,8 @@ function finish(ok, note) {
       });
     }
     setTimeout(() => { if (token === Q.token) speakChar(o.c); }, ok ? 700 : 750);
+  } else if (q.kind === 'x') {
+    setTimeout(() => { if (token === Q.token && q.say) speakKo(q.say); }, 750);
   } else {
     const w = WMAP[q.key];
     $('#fbSpeak').onclick = () => speakWord(w.w);
@@ -1258,7 +1701,7 @@ function finish(ok, note) {
 }
 
 function nextQ() {
-  if (!$('#catch').classList.contains('hidden')) return;
+  if (!$('#catch').classList.contains('hidden') || Q.catching) return;
   if (window.speechSynthesis) speechSynthesis.cancel();
   Q.idx++;
   $('#qBanner').innerHTML = '';
@@ -1272,15 +1715,16 @@ function showDone() {
   $('#quizPlay').classList.add('hidden');
   const first = Q.firstCorrect / Math.max(Q.firstTotal, 1);
   const stars = first >= 0.9 ? 3 : first >= 0.7 ? 2 : 1;
-  if (Q.island) saveBest(Q.island, stars);
-  const isl = Q.island ? ISLANDS.find(i => i.g === Q.island) : null;
+  if (Q.lesson) { if (!Q.noSave) saveBest('L' + Q.lesson, stars); } else if (Q.island) saveBest(Q.island, stars);
+  const isl = Q.island && !Q.lesson ? ISLANDS.find(i => i.g === Q.island) : null;
+  const les = Q.lesson ? LESSONS[Q.lesson - 1] : null;
   const msg = stars === 3 ? '완벽해! 너는 진짜 <b>한자왕</b>이야! 식스~ 세븐! 🙌'
     : stars === 2 ? '아주 잘했어! 별 3개까지 <b>거의 다</b> 왔어!'
     : '끝까지 다 풀었어! 다시 하면 <b>별이 늘어날</b> 거야!';
   const el = $('#quizDone');
   el.innerHTML = `
     <div class="mascot-box lg m-super" data-mascot></div>
-    <h2 style="margin:8px 0 0">${isl ? `${isl.emo} ${isl.name} 정복!` : '🏆 모험 클리어!'}</h2>
+    <h2 style="margin:8px 0 0">${les ? `📚 ${les.n}과 ${Q.noSave ? '쓰기 특훈' : '형성평가'} 완료!` : isl ? `${isl.emo} ${isl.name} 정복!` : '🏆 모험 클리어!'}</h2>
     <div class="big-stars">${[0, 1, 2].map(i => `<span class="${i < stars ? '' : 'star-off'}">⭐</span>`).join('')}</div>
     ${Q.caught.length ? `<div class="caught-row">${Q.caught.map(c => `<div class="cs">${monsterSVG(c.m, c.shiny ? 'shiny' : 'normal')}</div>`).join('')}</div>` : ''}
     <div class="bubble up" style="display:inline-block;margin:2px 0 6px">${msg}</div>
@@ -1291,13 +1735,14 @@ function showDone() {
       <div class="stat"><b style="color:var(--gold)">${Q.caught.length}</b><span>잡은 한자몬</span></div>
     </div>
     <div class="btnrow">
-      <button class="btn ghost" id="dSetup">🗺️ 지도로</button>
+      <button class="btn ghost" id="dSetup">${les ? '📚 과로 돌아가기' : '🗺️ 지도로'}</button>
       <button class="btn primary" id="dAgain">🔁 다시 도전</button>
     </div>`;
   el.classList.remove('hidden');
   initMascots(el);
   $('#dSetup').onclick = quitQuiz;
   $('#dAgain').onclick = () => {
+    if (Q.lesson) { if (Q.noSave) { const L = LESSONS[Q.lesson - 1]; startQuiz(shuffle(L.chars).map(c => ({ type: 'draw', kind: 'c', key: c })), CMAP[L.chars[0]].grp, { lesson: L.n, noSave: true }); } else startLesson(Q.lesson); return; }
     if (Q.island) { startIsland(Q.island); return; }
     const pool = poolFor(setup);
     startQuiz(setup.n === 'all' ? pool : pool.slice(0, setup.n));
@@ -1370,6 +1815,13 @@ const ASK = {
   read: ['밑줄 친 한자, 어떻게 읽지?', '소리 내서 읽어 볼까?'],
   fill: ['알맞은 한자어를 골라 줘!', '문장에 꼭 맞는 한자는?'],
   draw: ['손가락으로 직접 써 볼까?', '첫 획부터 차근차근!', '획순 대장 도전!'],
+  etym: ['글자가 생겨난 이야기야! 어떤 한자일까?', '그림을 떠올려 봐!'],
+  rad: ['부수를 찾아라!', '글자의 대표 부분이 뭘까?'],
+  same: ['소리가 똑같은 한자를 찾아 줘!', '귀를 쫑긋! 같은 음은?'],
+  match: ['짝꿍 한자를 찾아 줘!', '붙이면 낱말이 되는 한자는?'],
+  common: ['네모에 똑같이 들어갈 한자는?', '세 낱말의 공통 비밀!'],
+  pair: ['짝꿍 뜻을 잘 생각해 봐!', '반대일까, 비슷할까?'],
+  idiom: ['사자성어를 완성해 줘!', '네 글자 속 빈칸은?'],
 };
 const YAY = ['딩동댕! 천재인데?', '와, 한자 박사님이다!', '바로 그거야!', '최고! 육칠이 춤춘다~', '척척박사 등장!', '대단해! 손이 저절로 올라가!'];
 const OOPS = ['괜찮아! 다음엔 꼭 맞힐 거야', '아깝다~ 정답 한번 보고 가자', '육칠이도 처음엔 틀렸어!', '틀려도 다시 나오니까 걱정 마!'];
@@ -1666,6 +2118,7 @@ function foeAttack() {
 }
 function defeatFoe() {
   const cur = Q.mons[Q.monIdx];
+  Q.catching = true;
   const fs = $('#foeSprite');
   const t = document.createElement('div');
   t.className = 'talisman';
@@ -1676,6 +2129,7 @@ function defeatFoe() {
     const shiny = cur.wrong === 0;
     const entry = addToDex(cur.m.id, shiny);
     Q.caught.push({ m: cur.m, shiny });
+    if ($('#quizPlay').classList.contains('hidden')) { Q.catching = false; return; }
     sfxCatch();
     confetti(26, shiny ? ['✨', '⭐', '🌟', '💛'] : ['⭐', '🎉', '✨', '📜']);
     $('#catchShiny').innerHTML = shiny ? '<span class="shiny-tag">✨ 반짝 한자몬! 한 번도 안 틀렸어요</span>' : '';
@@ -1690,6 +2144,7 @@ function defeatFoe() {
 }
 $('#catchOk').addEventListener('click', () => {
   $('#catch').classList.add('hidden');
+  Q.catching = false;
   if (Q.monIdx < Q.mons.length - 1) {
     Q.monIdx++;
     spawnFoe(false);
@@ -1782,10 +2237,429 @@ function gameReact(ok, q) {
   return gained;
 }
 
+
+// ═══════════════════════════════════════════════════════════
+// 📚 과별 학습 (교재처럼: 이야기 → 새 한자 → 어원 → 한자어 → 성어 → 형성평가)
+// ═══════════════════════════════════════════════════════════
+let studyMode = 'lesson', curLesson = null;
+function setStudyMode(m) {
+  studyMode = m;
+  $('#lessonPane').classList.toggle('hidden', m !== 'lesson');
+  $('#gridPane').classList.toggle('hidden', m !== 'grid');
+  $('#cardPane').classList.toggle('hidden', m !== 'card');
+  document.querySelectorAll('#studyMode .chip').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  if (m === 'lesson') renderLessons(); else if (m === 'card') renderCardSetup(); else renderStudy();
+}
+document.querySelectorAll('#studyMode .chip').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.m === 'lesson') curLesson = null;
+  setStudyMode(b.dataset.m);
+}));
+
+const starsHtml = st => `${'⭐'.repeat(st)}${'<span class="star-off">⭐</span>'.repeat(3 - st)}`;
+function tileHtml(o) {
+  const st = loadM()['c:' + o.c];
+  const bad = st && st.w > 0 && st.w >= st.c;
+  return `<button class="tile${bad ? ' bad' : ''}" data-c="${o.c}">
+    <span class="no">${o.no}</span><span class="emo">${EMO[o.c] || ''}</span>
+    <div class="big hz">${o.c}</div>
+    <div class="hun">${o.h.split(',')[0]} <b>${o.e.split(/[,(]/)[0]}</b></div></button>`;
+}
+
+function renderLessons() {
+  const pane = $('#lessonPane');
+  if (curLesson) { renderLesson(curLesson); return; }
+  const best = loadBest();
+  pane.innerHTML = `
+    <div class="hello"><div class="mascot-box m-idle" data-mascot></div>
+      <div class="bubble">책처럼 공부해 보자! <b>이야기 → 새 한자 → 어원 → 한자어 → 형성평가</b> 순서야.</div></div>
+    ${[1, 2].map(stg => `<div class="label">3단계 ${stg === 1 ? '① · 방구팔삼월' : '②'}</div>
+    <div class="lesson-list">${LESSONS.filter(L => L.stage === stg).map(L => `
+      <button class="lesson-card s${L.stage}" data-n="${L.n}">
+        <div class="lc-top"><span class="lc-no">${L.n}과</span><span class="lc-stars">${starsHtml(best['L' + L.n] || 0)}</span></div>
+        <div class="lc-title">${esc(L.title)}</div>
+        <div class="lc-chars hz">${L.chars.join('')}</div>
+        <div class="lc-sub">${L.range}${L.story ? ' · 📖 이야기' : ''}${L.idiom ? ' · 🏮 성어' : ''}</div>
+      </button>`).join('')}</div>`).join('')}`;
+  initMascots(pane);
+  pane.querySelectorAll('.lesson-card').forEach(b => b.onclick = () => { curLesson = +b.dataset.n; renderLesson(curLesson); window.scrollTo(0, 0); });
+}
+
+function tokInfo(k) {
+  if (WMAP[k]) return { w: k, r: WMAP[k].r, m: WMAP[k].m };
+  const i = IDIOMS.find(x => x.w === k); if (i) return i;
+  if (CMAP[k]) return { w: k, r: eumOf(k), m: hun(CMAP[k]), c: k };
+  return null;
+}
+function storyHtml(t) {
+  return esc(t).replace(/\{([^}]+)\}/g, (_, k) => { const r = tokInfo(k); return `<button class="tok" data-k="${k}"><span class="hz">${k}</span><small>(${r ? r.r : ''})</small></button>`; });
+}
+const storySpeech = t => t.replace(/\{([^}]+)\}/g, (_, k) => { const r = tokInfo(k); return r ? r.r : k; }).replace(/'[^']*'/g, m => m.replace(/[一-鿿]/g, c => eumOf(c) || c));
+
+// 낱말 눌러 뜻 보기
+let popTimer = null;
+function showPop(k) {
+  const r = tokInfo(k); if (!r) return;
+  let el = $('#wordPop');
+  if (!el) { el = document.createElement('div'); el.id = 'wordPop'; el.className = 'word-pop'; document.body.appendChild(el); }
+  const chars = [...r.w];
+  el.innerHTML = `<button class="wp-x" aria-label="닫기">×</button>
+    <div class="wp-w hz">${r.w}</div><div class="wp-r">${r.r}</div><div class="wp-m">${esc(r.m)}</div>
+    ${chars.length > 1 ? `<div class="wp-c">${chars.map(c => `<button class="wp-ch${CMAP[c] ? '' : ' ext'}" data-c="${CMAP[c] ? c : ''}"><span class="hz">${c}</span> ${esc(ghun(c))}</button>`).join('')}</div>` : `<button class="btn ghost small" data-open="${r.w}">자세히 보기</button>`}`;
+  el.classList.add('on');
+  el.querySelector('.wp-x').onclick = () => el.classList.remove('on');
+  el.querySelectorAll('.wp-ch').forEach(b => b.onclick = () => { if (b.dataset.c) { el.classList.remove('on'); openSheet(b.dataset.c); } });
+  const op = el.querySelector('[data-open]'); if (op) op.onclick = () => { el.classList.remove('on'); openSheet(op.dataset.open); };
+  speakKo(r.r);
+  clearTimeout(popTimer); popTimer = setTimeout(() => el.classList.remove('on'), 9000);
+}
+
+function idiomCard(i) {
+  return `<div class="card idiom">
+    <div class="sec-t">🏮 고사성어 · 사자성어</div>
+    <div class="idi-chars">${[...i.w].map(c => `<div class="idi-c${CMAP[c] ? '' : ' ext'}"><div class="hz">${c}</div><small>${esc(ghun(c))}</small></div>`).join('')}</div>
+    <div class="idi-r">${i.r} <button class="speak-btn" id="idiSpeak">🔊</button></div>
+    <div class="idi-m">${esc(i.m)}</div>
+  </div>`;
+}
+
+function lessonWords(L) {
+  const seen = new Set(), out = [];
+  L.chars.forEach(c => {
+    const list = BK[c] ? BK[c][6].map(x => WMAP[x[0]]) : wordsWith(c).slice(0, 2);
+    list.forEach(w => { if (w && !seen.has(w.w)) { seen.add(w.w); out.push(w); } });
+  });
+  return out;
+}
+
+function renderLesson(n) {
+  const L = LESSONS[n - 1], pane = $('#lessonPane');
+  const st = loadBest()['L' + n] || 0;
+  const idi = IDIOMS.find(i => i.w === L.idiom);
+  const words = lessonWords(L);
+  pane.innerHTML = `
+    <div class="lesson-nav"><button class="btn ghost small" id="lBack">← 과 목록</button><span class="lc-stars">${starsHtml(st)}</span></div>
+    <div class="lesson-head s${L.stage}"><span class="lc-no">${n}과</span><h2>${esc(L.title)}</h2>
+      <div class="lh-sub">3단계 ${L.stage === 1 ? '①' : '②'} · ${L.range}</div></div>
+    ${L.story ? `<div class="card story">
+        <div class="sec-t">📖 이야기 <button class="speak-btn" id="lStory">🔊 들려줘</button></div>
+        <p>${storyHtml(L.story)}</p>
+        <div class="hint-s">빨간 한자어를 누르면 뜻을 알려 줘요</div></div>`
+      : `<div class="card story empty-s">이 과는 아직 교재 이야기가 없어요. 새 한자부터 공부해 봐요!</div>`}
+    <div class="sec-t">✨ 새로 배우는 한자 <small>누르면 부수·어원·획순</small></div>
+    <div class="grid lgrid">${L.chars.map(c => tileHtml(CMAP[c])).join('')}</div>
+    <div class="sec-t">📝 뜻과 활용 · 이 과의 한자어</div>
+    <div class="words">${words.map(w => `<button class="word-chip" data-k="${w.w}"><span class="w hz">${w.w}</span><span class="r">${w.r}</span><span class="m">${esc(w.m)}</span></button>`).join('')}</div>
+    ${idi ? idiomCard(idi) : ''}
+    <div class="lesson-go">
+      <button class="btn primary full" id="lQuiz">⚔️ ${n}과 형성평가 도전!</button>
+      <div class="btnrow"><button class="btn ghost" id="lDraw">✏️ 쓰기 특훈</button>${n < LESSONS.length ? `<button class="btn ghost" id="lNext">${n + 1}과로 →</button>` : ''}</div>
+    </div>`;
+  $('#lBack').onclick = () => { curLesson = null; renderLessons(); window.scrollTo(0, 0); };
+  const sb = $('#lStory'); if (sb) sb.onclick = () => speakKo(storySpeech(L.story));
+  pane.querySelectorAll('.tok, .word-chip').forEach(b => b.onclick = () => showPop(b.dataset.k));
+  pane.querySelectorAll('.tile').forEach(t => t.onclick = () => openSheet(t.dataset.c));
+  const isp = $('#idiSpeak'); if (isp) isp.onclick = () => speakKo(`${idi.r}. ${idi.m}`);
+  $('#lQuiz').onclick = () => startLesson(n);
+  $('#lDraw').onclick = () => startQuiz(shuffle(L.chars).map(c => ({ type: 'draw', kind: 'c', key: c })), CMAP[L.chars[0]].grp, { lesson: n, noSave: true });
+  const nx = $('#lNext'); if (nx) nx.onclick = () => { curLesson = n + 1; renderLesson(n + 1); window.scrollTo(0, 0); };
+}
+
+function lessonPool(n) {
+  const L = LESSONS[n - 1];
+  const deep = ['etym', 'rad', 'same', 'match', 'common'];
+  const qs = [];
+  shuffle(L.chars).forEach((c, i) => {
+    const opts = (i % 2 === 0 ? ['h2r', 'r2h'] : deep).filter(t => applicable(t, c));
+    qs.push({ type: pick(opts.length ? opts : ['h2r', 'r2h']), kind: 'c', key: c });
+  });
+  let ws = lessonWords(L).filter(w => w.main && L.chars.includes(w.main));
+  if (!ws.length) ws = lessonWords(L);
+  shuffle(ws).slice(0, 3).forEach(w => qs.push({ type: pick(['mean', 'read', 'fill']), kind: 'w', key: w.w }));
+  qs.push({ type: 'pair', kind: 'x', key: pick(['opp', 'sim']), allow: L.chars });
+  const idi = IDIOMS.filter(i => i.blanks.some(b => L.chars.includes(b)));
+  if (idi.length) qs.push({ type: 'idiom', kind: 'x', key: pick(idi).w, allow: L.chars });
+  else qs.push({ type: 'pair', kind: 'x', key: 'opp' });
+  return shuffle(qs);
+}
+function startLesson(n) {
+  const L = LESSONS[n - 1];
+  startQuiz(lessonPool(n), CMAP[L.chars[0]].grp, { lesson: n });
+}
+
+// ═══════════════════════════════════════════════════════════
+// 한자 상세 시트 보강: 부수 · 총획 · 중국 글자 · 어원 · 뜻과 활용
+// ═══════════════════════════════════════════════════════════
+const hlWord = (s, w, r) => esc(s).split('{}').join(`<b class="hl-w"><span class="hz">${w}</span>(${r})</b>`);
+function sheetInfoHtml(c) {
+  const r = radOf(c); if (!r) return '';
+  const et = etymOf(c), simp = simpOf(c), L = CMAP[c].lesson;
+  return `<div class="sinfo">
+      <div class="si"><small>부수</small><b class="hz">${r.show}</b><span>${esc(r.name)}${BK[c] ? ` · ${BK[c][1]}획` : ''}</span></div>
+      <div class="si"><small>총획</small><b>${totalOf(c)}</b><span>획</span></div>
+      <div class="si"><small>중국 글자</small><b class="hz">${simp || c}</b><span>${pinOf(c)}</span></div>
+    </div>
+    ${isSelfRad(c) ? `<div class="self-rad">💡 글자 자체가 부수인 <b>제부수</b> 한자예요</div>` : ''}
+    ${et ? `<div class="etym"><div class="et-t">📜 어원 <small>(글자가 생겨난 이야기)</small></div>${esc(et)}</div>` : ''}
+    ${L ? `<div class="sub" style="margin-top:6px">📚 ${L}과 · ${esc(LESSONS[L - 1].title)}</div>` : ''}`;
+}
+function sheetBookHtml(c) {
+  if (!BK[c]) return '';
+  return `<div class="rel"><h4>📖 뜻과 활용</h4>${BK[c][6].map(([w, r, m, s]) => {
+    const others = [...w].filter(x => x !== c).map(x => `${x}: ${ghun(x)}`).join(', ');
+    return `<div class="bw"><button class="bw-h" data-w="${w}"><span class="hz">${w}</span>(${r}) 🔊</button>
+      <span class="bw-m">${esc(m)}</span>${others ? `<small class="bw-g">(${esc(others)})</small>` : ''}
+      <div class="bw-s">– ${hlWord(s, w, r)}</div></div>`;
+  }).join('')}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// 교재 형성평가·단원평가 유형 문제
+// ═══════════════════════════════════════════════════════════
+const ALLC = () => [...CHARS.map(o => o.c), ...Object.keys(EXTRA)];
+function homophones(c) { const e = eumOf(c); return e ? ALLC().filter(x => x !== c && eumOf(x) === e) : []; }
+const two = () => Object.values(WMAP).filter(w => w.chars.length === 2);
+function partners(c) { return [...new Set(two().filter(w => w.chars.includes(c) && w.chars[0] !== w.chars[1]).map(w => w.chars.find(x => x !== c)))].filter(x => x); }
+function commonWords(c) {
+  const seen = new Set();
+  return shuffle(two().filter(w => w.chars.includes(c) && w.chars[0] !== w.chars[1])).filter(w => { const o = w.chars.find(x => x !== c); if (seen.has(o)) return false; seen.add(o); return true; });
+}
+function applicable(t, c) {
+  if (t === 'etym') return !!etymOf(c);
+  if (t === 'rad') return !!radOf(c);
+  if (t === 'same') return homophones(c).length > 0;
+  if (t === 'match') return partners(c).length > 0;
+  if (t === 'common') return commonWords(c).length >= 2;
+  return true;
+}
+// 같은 과·같은 묶음 글자부터 오답 후보로
+function nearChars(c, n, ok) {
+  const o = CMAP[c];
+  const lesson = o && o.lesson ? LESSONS[o.lesson - 1].chars : [];
+  const grp = o ? CHARS.filter(x => x.grp === o.grp).map(x => x.c) : [];
+  const out = [];
+  for (const x of [...shuffle(lesson), ...shuffle(grp), ...shuffle(CHARS.map(y => y.c))]) {
+    if (x !== c && !out.includes(x) && (!ok || ok(x))) out.push(x);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+const readWord = w => [...w].map((c, i) => { const o = CMAP[c]; const raw = o ? o.e : (EXTRA[c] ? EXTRA[c][1] : c); const m = raw.match(/^(.)\((.)\)/); return i === 0 && m ? m[2] : raw.split(/[,(]/)[0].trim(); }).join('');
+const cmpList = list => `<div class="cmp">${list.map(([c, mark]) => `<span class="cmp-i${mark ? ' ' + mark : ''}"><b class="hz">${c}</b> ${esc(ghun(c))}</span>`).join('')}</div>`;
+
+const XB = {
+  etym(q) {
+    const c = q.key, et = etymOf(c); if (!et) return null;
+    const masked = esc(et).replace(/‘[^’]*’/g, '‘ ○ ’');
+    const ds = nearChars(c, 3, x => x !== c);
+    q.answer = c; q.choices = shuffle([c, ...ds]);
+    q.note = cmpList(q.choices.map(x => [x, x === c ? 'ok' : '']));
+    return { hz: true, body: `<div class="qprompt">다음 <span class="em">어원(글자가 생겨난 이야기)</span>에 해당하는 한자는?</div><div class="etym-q">📜 ${masked}</div>` };
+  },
+  rad(q) {
+    const c = q.key, r = radOf(c); if (!r) return null;
+    const pool = CMAP[c].lesson ? LESSONS[CMAP[c].lesson - 1].chars : CHARS.filter(o => o.grp === CMAP[c].grp).map(o => o.c);
+    const selves = pool.filter(isSelfRad), nons = pool.filter(x => !isSelfRad(x));
+    if (selves.length && nons.length >= 3 && Math.random() < (isSelfRad(c) ? 0.7 : 0.3)) {
+      const ans = isSelfRad(c) ? c : pick(selves);
+      const ds = shuffle(nons).slice(0, 3);
+      q.answer = ans; q.choices = shuffle([ans, ...ds]);
+      q.note = `<div class="cmp-h">💡 <b>제부수</b>: 글자 자체가 부수인 한자</div>` + `<div class="cmp">${q.choices.map(x => { const rr = radOf(x); return `<span class="cmp-i${x === ans ? ' ok' : ''}"><b class="hz">${x}</b> 부수 <b class="hz">${rr.show}</b>${x === ans ? ' ← 제부수!' : ''}</span>`; }).join('')}</div>`;
+      return { hz: true, body: `<div class="qprompt">다음 중 <span class="em">글자 자체가 부수인 한자(제부수)</span>는?</div><div class="sub" style="margin-bottom:8px">예: 日, 水, 火처럼 그대로 부수로 쓰이는 글자</div>` };
+    }
+    const keys = [...new Set(Object.values({ ...BK, ...BK2 }).map(d => d[0]))].filter(k => k.split('|')[0] !== r.key);
+    const showOf = k => { const [a, b] = k.split('|'); return b ? `${b}(${a})` : a; };
+    const ds = shuffle(keys).slice(0, 3).map(showOf);
+    q.answer = r.show; q.choices = shuffle([r.show, ...ds]);
+    q.note = `<div class="cmp-h">${c}의 부수는 <b class="hz">${r.show}</b> (${esc(r.name)})${BK[c] ? `, 부수를 뺀 나머지는 ${BK[c][1]}획` : ''} · 총 ${totalOf(c)}획</div>`;
+    return { hz: true, body: `<div class="qprompt">이 한자의 <span class="em">부수</span>는 무엇일까요?</div>
+      <div class="qbig"><div class="tian hz" style="width:130px;height:130px;font-size:96px;line-height:1">${c}</div></div><div class="sub">${esc(hun(CMAP[c]))}</div>` };
+  },
+  same(q) {
+    const c = q.key, hs = homophones(c); if (!hs.length) return null;
+    const e = eumOf(c);
+    const ans = pick(hs.filter(x => CMAP[x]).length && Math.random() < 0.5 ? hs.filter(x => CMAP[x]) : hs);
+    const ds = [...nearChars(c, 6, x => eumOf(x) !== e && x !== ans)];
+    const extraD = shuffle(Object.keys(EXTRA).filter(x => eumOf(x) !== e)).slice(0, 2);
+    const pool = shuffle([...ds.slice(0, 2), ...extraD]).slice(0, 3);
+    q.answer = ans; q.choices = shuffle([ans, ...pool]);
+    q.note = `<div class="cmp-h"><b class="hz">${c}</b>(${esc(ghun(c))})와 음이 같은 한자는 ‘${e}’ 소리가 나는 <b class="hz">${ans}</b>예요</div>` + cmpList(q.choices.map(x => [x, x === ans ? 'ok' : '']));
+    return { hz: true, body: `<div class="qprompt">다음 중 <span class="em">‘${c}’와 음(소리)이 같은 한자</span>는?</div>
+      <div class="qbig"><div class="tian hz" style="width:120px;height:120px;font-size:88px;line-height:1">${c}</div></div>` };
+  },
+  match(q) {
+    const c = q.key, ps = partners(c); if (!ps.length) return null;
+    const p = pick(ps);
+    const word = two().find(w => w.chars.includes(c) && w.chars.includes(p));
+    const bad = x => two().some(w => w.chars.includes(c) && w.chars.includes(x));
+    const ds = nearChars(c, 3, x => x !== p && !bad(x));
+    q.answer = p; q.choices = shuffle([p, ...ds]);
+    q.note = `<div class="cmp-h"><b class="hz">${c}</b> + <b class="hz">${p}</b> → <b class="hz">${word.w}</b>(${word.r}) : ${esc(word.m)}</div>` + cmpList(q.choices.map(x => [x, x === p ? 'ok' : '']));
+    return { hz: true, body: `<div class="qprompt">다음 중 <span class="em">‘${c}’와 어울려 한자어</span>를 만드는 한자는?</div>
+      <div class="qbig"><div class="tian hz" style="width:120px;height:120px;font-size:88px;line-height:1">${c}</div></div><div class="sub">${esc(hun(CMAP[c]))}</div>` };
+  },
+  common(q) {
+    const c = q.key, ws = commonWords(c).slice(0, 3); if (ws.length < 2) return null;
+    const pats = ws.map(w => w.chars.map(x => x === c ? '□' : x).join(''));
+    const fits = x => pats.some(p => WMAP[p.replace('□', x)]);
+    const ds = nearChars(c, 3, x => !fits(x));
+    q.answer = c; q.choices = shuffle([c, ...ds]);
+    q.note = `<div class="cmp-h">${ws.map(w => `<b class="hz">${w.w}</b>(${w.r}) ${esc(w.m)}`).join('<br>')}</div>`;
+    return { hz: true, body: `<div class="qprompt">다음 <span class="em">□ 안에 공통으로</span> 들어갈 한자는?</div>
+      <div class="common-box hz">${pats.map(p => p.replace('□', '<span class="sq">□</span>')).join('<i>,</i> ')}</div>` };
+  },
+  pair(q) {
+    const opp = q.key === 'opp';
+    const allow = new Set(q.allow || []);
+    const usable = w => [...w].every(x => CMAP[x] || EXTRA[x]);
+    const base = (opp ? OPP : SIM).filter(usable);
+    const pref = base.filter(w => [...w].some(x => allow.has(x)));
+    const ans = pick(pref.length ? pref : base);
+    const dpool = [...NEUTRAL, ...(opp ? SIM : [])].filter(w => usable(w) && w !== ans);
+    q.answer = ans; q.choices = shuffle([ans, ...shuffle(dpool).slice(0, 3)]);
+    q.fbHtml = `<div class="cmp-h">${opp ? '뜻이 서로 <b>상대(반대)</b>되는' : '뜻이 서로 <b>비슷한</b>'} 글자끼리 짝지어진 말은 <b class="hz">${ans}</b>(${readWord(ans)})</div>
+      <div class="pair-list">${q.choices.map(w => `<div class="pl${w === ans ? ' ok' : ''}"><b class="hz">${w}</b><span>${[...w].map(x => `${x}(${esc(ghun(x))})`).join(opp && w === ans ? ' ↔ ' : ' · ')}</span></div>`).join('')}</div>`;
+    q.say = readWord(ans);
+    q.recKey = 'x:' + ans;
+    return { hz: true, body: `<div class="qprompt">뜻이 서로 <span class="em">${opp ? '상대되는(반대인)' : '비슷한'}</span> 글자끼리 짝지어진 한자어는?</div>` };
+  },
+  idiom(q) {
+    const i = IDIOMS.find(x => x.w === q.key) || pick(IDIOMS);
+    const allow = q.allow && q.allow.length ? q.allow : CHARS.map(o => o.c);
+    const bs = i.blanks.filter(b => CMAP[b] && allow.includes(b));
+    const b = pick(bs.length ? bs : i.blanks.filter(x => CMAP[x]));
+    const ds = nearChars(b, 3, x => !i.w.includes(x));
+    q.answer = b; q.choices = shuffle([b, ...ds]);
+    q.fbHtml = `<div class="idi-fb"><div class="idi-chars">${[...i.w].map(c => `<div class="idi-c${c === b ? ' on' : ''}${CMAP[c] ? '' : ' ext'}"><div class="hz">${c}</div><small>${esc(ghun(c))}</small></div>`).join('')}</div>
+      <div class="idi-r">${i.r}</div><div class="idi-m">${esc(i.m)}</div></div>`;
+    q.say = `${i.r}. ${i.m}`;
+    return { hz: true, body: `<div class="qprompt">뜻에 맞게 <span class="em">○ 안에 알맞은 한자</span>를 넣어 사자성어를 완성하세요.</div>
+      <div class="sub" style="margin:4px 0 10px">${esc(i.m)}</div>
+      <div class="idiom-q hz">${[...i.w].map(c => c === b ? '<span class="sq">○</span>' : `<span>${c}</span>`).join('')}</div>` };
+  },
+};
+
+// ═══════════════════════════════════════════════════════════
+// 🃏 낱장 카드: 한자를 한 장씩 보고 뜻과 음 말해 보기
+// ═══════════════════════════════════════════════════════════
+const FC = { range: 'L1', dir: 'h', order: 'shuffle', deck: [], idx: 0, know: 0, again: [], total: 0, flipped: false, round: 1 };
+function fcChars(range) {
+  if (range === 'wrong') return wrongEntries().filter(([k]) => k.startsWith('c:')).map(([k]) => k.slice(2));
+  if (range[0] === 'L') return LESSONS[+range.slice(1) - 1].chars;
+  return CHARS.filter(o => o.grp === +range).map(o => o.c);
+}
+function renderCardSetup() {
+  if (FC.deck.length && FC.idx < FC.deck.length) { renderCard(); return; }
+  const pane = $('#cardPane');
+  const nWrong = fcChars('wrong').length;
+  const chip = (k, label) => `<button class="chip${FC.range === k ? ' on' : ''}" data-r="${k}">${label}</button>`;
+  pane.innerHTML = `
+    <div class="hello"><div class="mascot-box m-idle" data-mascot></div>
+      <div class="bubble">카드를 한 장씩 보고 <b>뜻과 음</b>을 소리 내어 말해 봐! 그다음 카드를 눌러 뒤집어 확인하자.</div></div>
+    <div class="label">어떤 한자로 할까요?</div>
+    <div class="seg fc-range">${LESSONS.map(L => chip('L' + L.n, `${L.n}과`)).join('')}</div>
+    <div class="seg quad" style="margin-top:6px">${ALL_GROUPS.map(g => chip(String(g), grpName(g).replace('3단계 ', ''))).join('')}</div>
+    <div class="seg" style="margin-top:6px">${chip('wrong', `🔥 틀린 한자만 (${nWrong})`)}</div>
+    <div class="label">카드 앞면</div>
+    <div class="seg duo">
+      <button class="chip${FC.dir === 'h' ? ' on' : ''}" data-d="h">한자 → 뜻·음</button>
+      <button class="chip${FC.dir === 'r' ? ' on' : ''}" data-d="r">뜻·음 → 한자</button>
+    </div>
+    <div class="label">순서</div>
+    <div class="seg duo">
+      <button class="chip${FC.order === 'shuffle' ? ' on' : ''}" data-o="shuffle">🔀 섞어서</button>
+      <button class="chip${FC.order === 'seq' ? ' on' : ''}" data-o="seq">🔢 번호 순서</button>
+    </div>
+    <div class="count-note" id="fcNote"></div>
+    <button class="btn primary full" id="fcStart">🃏 카드 시작</button>`;
+  initMascots(pane);
+  const n = fcChars(FC.range).length;
+  $('#fcNote').textContent = n ? `카드 ${n}장 · ‘다시 볼래요’ 카드는 끝에 한 번 더 나와요` : '틀린 한자가 아직 없어요. 다른 범위를 골라 주세요';
+  $('#fcStart').disabled = !n;
+  pane.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { FC.range = b.dataset.r; renderCardSetup(); });
+  pane.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { FC.dir = b.dataset.d; renderCardSetup(); });
+  pane.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { FC.order = b.dataset.o; renderCardSetup(); });
+  $('#fcStart').onclick = () => startCards(fcChars(FC.range));
+}
+function startCards(chars) {
+  const list = FC.order === 'shuffle' ? shuffle(chars) : [...chars];
+  Object.assign(FC, { deck: list, idx: 0, know: 0, again: [], total: list.length, flipped: false, round: 1, firstKnow: 0 });
+  renderCard();
+}
+function renderCard() {
+  const pane = $('#cardPane');
+  const c = FC.deck[FC.idx], o = CMAP[c];
+  FC.flipped = false;
+  const r = radOf(c), et = etymOf(c);
+  const front = FC.dir === 'h'
+    ? `<div class="fc-big hz">${c}</div><div class="fc-q">뜻과 음은?</div>`
+    : `<div class="fc-hun">${hunHtml(o)}</div><div class="fc-q">어떤 한자일까?</div>`;
+  const back = `<div class="fc-big hz small">${c}</div><div class="fc-hun">${hunHtml(o)}</div>
+    ${r ? `<div class="fc-meta">부수 <b class="hz">${r.show}</b> · 총 ${totalOf(c)}획${o.lesson ? ` · ${o.lesson}과` : ''}</div>` : ''}
+    ${et ? `<div class="fc-et">📜 ${esc(et)}</div>` : ''}
+    <div class="fc-words">${wordsWith(c).slice(0, 2).map(w => `<span><b class="hz">${w.w}</b> ${w.r}</span>`).join('')}</div>`;
+  const left = FC.deck.length - FC.idx;
+  pane.innerHTML = `
+    <div class="fc-top"><button class="btn ghost small" id="fcQuit">← 그만하기</button>
+      <span class="pill">${FC.round > 1 ? '🔁 다시 보기 · ' : ''}남은 카드 ${left}장</span><span class="pill g">😊 ${FC.know}</span></div>
+    <div class="track"><div class="track-fill" style="width:${FC.know / Math.max(FC.total, 1) * 100}%"></div></div>
+    <div class="fc-wrap"><div class="fcard" id="fcCard">
+      <div class="fc-face fc-front"><span class="fc-no">${o.stage === 1 ? '①' : '②'} ${o.no}번</span>${EMO[c] && FC.dir === 'r' ? `<div class="fc-emo">${EMO[c]}</div>` : ''}${front}<div class="fc-tap">👆 눌러서 뒤집기</div></div>
+      <div class="fc-face fc-back">${back}</div>
+    </div></div>
+    <div class="fc-btns" id="fcBtns">
+      <button class="btn ghost" id="fcSpeak">🔊 읽어 줘</button>
+      <button class="btn primary" id="fcFlip">뒤집기</button>
+    </div>`;
+  const flip = () => {
+    if (FC.flipped) return;
+    FC.flipped = true;
+    $('#fcCard').classList.add('flip');
+    speakChar(c);
+    $('#fcBtns').innerHTML = `<button class="btn ng-btn" id="fcAgain">😅 다시 볼래요</button><button class="btn ok-btn" id="fcKnow">😊 알아요!</button>`;
+    $('#fcAgain').onclick = () => cardAnswer(false);
+    $('#fcKnow').onclick = () => cardAnswer(true);
+  };
+  $('#fcCard').onclick = flip;
+  $('#fcFlip').onclick = flip;
+  $('#fcSpeak').onclick = () => FC.dir === 'r' ? speakChar(c) : speakKo('이 한자의 뜻과 음은?');
+  $('#fcQuit').onclick = () => { FC.deck = []; renderCardSetup(); };
+  if (FC.dir === 'r') speakChar(c);
+}
+function cardAnswer(ok) {
+  const c = FC.deck[FC.idx];
+  recordResult('c:' + c, ok);
+  if (ok) { FC.know++; sfxOk(); } else { FC.again.push(c); sfxNg(); }
+  FC.idx++;
+  if (FC.idx >= FC.deck.length) {
+    if (FC.again.length) {
+      FC.deck = shuffle(FC.again); FC.again = []; FC.idx = 0; FC.round++;
+    } else { cardDone(); return; }
+  }
+  renderCard();
+}
+function cardDone() {
+  const pane = $('#cardPane');
+  const firstOk = FC.round === 1;
+  pane.innerHTML = `<div class="card done">
+    <div class="mascot-box lg m-super" data-mascot></div>
+    <h2 style="margin:8px 0 0">🃏 카드 ${FC.total}장 모두 외웠어요!</h2>
+    <div class="bubble up" style="display:inline-block;margin:10px 0">${firstOk ? '한 번에 다 알았어! 진짜 <b>한자왕</b>이야! 식스~ 세븐! 🙌' : `${FC.round - 1}번 다시 보고 <b>끝까지</b> 다 외웠어! 최고야!`}</div>
+    <div class="btnrow">
+      <button class="btn ghost" id="fcBack">다른 카드 고르기</button>
+      <button class="btn primary" id="fcRe">🔁 한 번 더</button>
+    </div></div>`;
+  initMascots(pane);
+  FC.deck = [];
+  sfxFanfare();
+  setTimeout(() => confetti(30, ['⭐', '🃏', '✨', '6️⃣', '7️⃣']), 200);
+  $('#fcBack').onclick = renderCardSetup;
+  $('#fcRe').onclick = () => startCards(fcChars(FC.range));
+}
+
 // 시작
 $('#coinPill').textContent = '🪙 ' + getCoins();
 initMascots();
-renderStudy();
+setStudyMode('lesson');
 renderSetup();
 renderIslands();
 </script>
